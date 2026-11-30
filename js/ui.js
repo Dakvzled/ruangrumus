@@ -122,7 +122,7 @@ const RuangRumusUI = (() => {
         `;
       } else {
         userStatusEl.innerHTML = `
-          <button onclick="RuangRumusUI.openAuthModal()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">
+          <button onclick="RuangRumusUI.openAuthModal()" class="btn-pill-yellow text-xs px-4 py-1.5 font-bold shadow-xs">
             Masuk / Daftar
           </button>
         `;
@@ -216,29 +216,44 @@ const RuangRumusUI = (() => {
       }
 
       return `
-        <div class="bg-white rounded-xl border ${isBonus ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200'} p-5 shadow-sm hover:shadow-md transition-all">
+        <div class="group bg-white rounded-2xl border ${isBonus ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200'} p-6 shadow-sm hover:shadow-xl hover:border-purple-300 transition-all duration-300 transform hover:-translate-y-1.5 hover:scale-[1.02]">
           <div class="flex items-start justify-between gap-4 mb-3">
             <div>
-              <span class="text-xs font-semibold tracking-wider uppercase ${isBonus ? 'text-amber-600' : 'text-indigo-600'}">
-                ${isBonus ? '🌟 Proyek Cipta Adiwiyata' : `Modul ${mod.num}`}
+              <span class="text-xs font-bold tracking-wider uppercase ${isBonus ? 'text-amber-600' : 'text-purple-600'} flex items-center gap-1.5">
+                <span>${isBonus ? '🌟' : '📘'}</span>
+                <span>${isBonus ? 'Proyek Cipta Adiwiyata' : `Modul ${mod.num}`}</span>
               </span>
-              <h3 class="text-lg font-bold text-slate-900 mt-0.5">${mod.title}</h3>
-              <p class="text-xs text-slate-500 mt-1">${mod.target}</p>
+              <h3 class="text-xl font-bold text-slate-900 mt-1 group-hover:text-purple-700 transition-colors">${mod.title}</h3>
+              <p class="text-xs font-medium text-slate-500 mt-1">${mod.target}</p>
             </div>
             ${statusBadge}
           </div>
 
-          <p class="text-xs text-slate-600 mb-4 line-clamp-2">${mod.spark.story}</p>
+          <p class="text-xs text-slate-600 mb-4 line-clamp-2 leading-relaxed">${mod.spark.story}</p>
+
+          <!-- Hover Revealed Competency Badges -->
+          <div class="flex flex-wrap gap-1.5 mb-4 opacity-90 group-hover:opacity-100 transition-opacity">
+            <span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-purple-50 text-purple-700 border border-purple-200">
+              ⚡ Alur: Amati-Tiru-Ubah
+            </span>
+            <span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-amber-50 text-amber-700 border border-amber-200">
+              🎫 Tiket Keluar
+            </span>
+            <span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ✓ Umpan Balik E1-E6
+            </span>
+          </div>
 
           <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-            <span class="text-xs text-slate-500 flex items-center gap-1">
+            <span class="text-xs text-slate-500 flex items-center gap-1 font-medium">
               ⏱️ ${mod.duration}
             </span>
             <button
               ${isLocked ? 'disabled' : ''}
               onclick="RuangRumusUI.startModule('${mod.id}')"
-              class="px-4 py-2 text-xs font-bold rounded-lg ${isLocked ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-indigo-600 text-white hover:bg-indigo-700'} transition shadow-sm">
-              ${isCompleted ? 'Ulangi Modul' : 'Mulai Belajar'} →
+              class="px-5 py-2.5 text-xs font-bold rounded-xl ${isLocked ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-purple-600 text-white hover:bg-purple-700 group-hover:bg-amber-400 group-hover:text-slate-900'} transition-all duration-200 shadow-sm flex items-center gap-1.5 transform hover:scale-105 active:scale-95">
+              <span>${isCompleted ? 'Ulangi Modul' : 'Mulai Belajar'}</span>
+              <span>→</span>
             </button>
           </div>
         </div>
@@ -543,12 +558,16 @@ const RuangRumusUI = (() => {
           html += `<td class="sheet-header-row">${cellVal}</td>`;
         } else {
           const colLetter = headers[cIdx];
-          const cellId = `${colLetter}${r[0]}`;
+          const rowNum = r[0];
+          const cellId = `${colLetter}${rowNum}`;
           const isTarget = targetCell === cellId;
+          const colName = colLetter === 'A' ? 'Jenis Sampah' : (colLetter === 'B' ? 'Senin / Nilai' : (colLetter === 'C' ? 'Selasa' : (colLetter === 'D' ? 'Rabu' : (colLetter === 'E' ? 'Kamis' : 'Total/Status'))));
+          const desc = `Sel ${cellId} • ${colName} (Baris ${rowNum}) • Nilai: ${cellVal}`;
           html += `
             <td
               id="grid-cell-${cellId}"
               data-cell-id="${cellId}"
+              data-cell-desc="${desc}"
               onclick="RuangRumusUI.onCellClick('${cellId}')"
               class="sheet-cell text-center ${isTarget ? 'is-target' : ''}">
               ${cellVal}
@@ -1404,6 +1423,31 @@ const RuangRumusUI = (() => {
     renderImitateSegment(mod, document.getElementById('module-content-area'));
   }
 
+  function startFromHeroPill() {
+    const input = document.getElementById('hero-quick-nickname');
+    const nickname = input && input.value.trim() ? input.value.trim() : 'Sobat Rumus';
+
+    if (RuangRumusState.isLoggedIn()) {
+      switchView('view-peta-misi');
+      return;
+    }
+
+    const currentClass = RuangRumusState.getCurrentClassCode() || '9A-ADW';
+    const res = RuangRumusState.quickLogin({
+      nickname: nickname,
+      classCode: currentClass,
+      absen: '07',
+      charterAgreed: true
+    });
+
+    if (res.success) {
+      updateNavHeader();
+      switchView('view-peta-misi');
+    } else {
+      openAuthModal();
+    }
+  }
+
   // Quick Guest Login handler from form
   function handleQuickGuestLogin(event) {
     if (event) event.preventDefault();
@@ -1507,6 +1551,7 @@ const RuangRumusUI = (() => {
     setFontSize,
     toggleHighContrast,
     toggleSound,
+    startFromHeroPill,
     handleQuickGuestLogin,
     handleAuthSubmit
   };

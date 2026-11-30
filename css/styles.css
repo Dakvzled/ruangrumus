@@ -7,12 +7,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
 
 :root {
-  --primary-50: #eef2ff;
-  --primary-100: #e0e7ff;
-  --primary-500: #6366f1;
-  --primary-600: #4f46e5;
-  --primary-700: #4338ca;
-  --primary-900: #312e81;
+  --primary-50: #f5f3ff;
+  --primary-100: #ede9fe;
+  --primary-500: #8b5cf6;
+  --primary-600: #7c3aed;
+  --primary-700: #6d28d9;
+  --primary-900: #4c1d95;
+
+  --accent-yellow: #facc15;
+  --accent-yellow-hover: #eab308;
+  --accent-yellow-light: #fefce8;
 
   --accent-coral: #f97316;
   --accent-coral-light: #fff7ed;
@@ -23,7 +27,7 @@
   --warning-amber: #d97706;
   --warning-bg: #fffbeb;
 
-  --surface-bg: #f8fafc;
+  --surface-bg: #fcfcfd;
   --surface-card: #ffffff;
   --surface-border: #e2e8f0;
   --text-main: #0f172a;
@@ -167,12 +171,48 @@ h1, h2, h3, h4, h5, h6 {
   padding: 8px 12px;
   min-width: 80px;
   position: relative;
-  transition: all 0.15s ease;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.15s ease, border-color 0.2s ease;
   cursor: cell;
 }
 
 .sheet-cell:hover {
-  background-color: #f8fafc;
+  transform: scale(1.08) translateY(-2px);
+  background-color: #faf5ff !important;
+  border-color: #a855f7 !important;
+  box-shadow: 0 10px 20px -3px rgba(124, 58, 237, 0.2), 0 4px 6px -4px rgba(124, 58, 237, 0.1);
+  z-index: 15;
+}
+
+.sheet-cell[data-cell-desc]:hover::after {
+  content: attr(data-cell-desc);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e1b4b;
+  color: #f8fafc;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  pointer-events: none;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  z-index: 40;
+  animation: popover-fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popover-fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
 }
 
 .sheet-cell.is-selected {
@@ -359,13 +399,74 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   border-radius: 8px;
   padding: 8px 18px;
-  transition: all 0.15s ease-in-out;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.15s ease;
   cursor: pointer;
   user-select: none;
 }
 
+.btn-interactive:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 20px -5px rgba(124, 58, 237, 0.25);
+}
+
 .btn-interactive:active {
   transform: scale(0.98);
+}
+
+/* Yellow Pill Button (VerbalizeIt Style) */
+.btn-pill-yellow {
+  background-color: var(--accent-yellow);
+  color: #0f172a;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 10px 24px;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
+}
+
+.btn-pill-yellow:hover {
+  background-color: var(--accent-yellow-hover);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(250, 204, 21, 0.45);
+}
+
+.btn-pill-yellow:active {
+  transform: scale(0.97);
+}
+
+/* Raycast-Inspired Playground Card (Image 2) */
+.raycast-playground {
+  background: radial-gradient(circle at 25% 20%, rgba(124, 58, 237, 0.28) 0%, transparent 45%),
+              radial-gradient(circle at 85% 75%, rgba(249, 115, 22, 0.2) 0%, transparent 40%),
+              radial-gradient(circle at 60% 40%, rgba(250, 204, 21, 0.12) 0%, transparent 50%),
+              linear-gradient(135deg, #09090b 0%, #150d2a 50%, #030712 100%);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5), 0 0 40px -10px rgba(124, 58, 237, 0.3);
+}
+
+.raycast-card-hover {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.raycast-card-hover:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(192, 132, 252, 0.6) !important;
+  box-shadow: 0 20px 35px -10px rgba(168, 85, 247, 0.3);
+}
+
+/* Floating Device / Canvas Mockup (VerbalizeIt Style) */
+.device-card-mockup {
+  border-radius: 28px;
+  box-shadow: 0 25px 50px -12px rgba(124, 58, 237, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.device-card-mockup:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 35px 70px -15px rgba(124, 58, 237, 0.28);
 }
 
 /* Print Styles for Kartu Hasil */
