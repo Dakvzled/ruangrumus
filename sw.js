@@ -4,16 +4,16 @@
  * Sesuai Proposal Pengembangan Media Pembelajaran (Mara dkk., 2026; MDN Web Docs)
  */
 
-const CACHE_NAME = 'ruangrumus-v3';
+const CACHE_NAME = 'ruangrumus-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './css/styles.css?v=3.0.0',
-  './js/engine.js?v=3.0.0',
-  './js/data.js?v=3.0.0',
-  './js/state.js?v=3.0.0',
-  './js/ui.js?v=3.0.0',
-  './js/qa-suite.js?v=3.0.0',
+  './css/styles.css?v=4.0.0',
+  './js/engine.js?v=4.0.0',
+  './js/data.js?v=4.0.0',
+  './js/state.js?v=4.0.0',
+  './js/ui.js?v=4.0.0',
+  './js/qa-suite.js?v=4.0.0',
   './manifest.json'
 ];
 

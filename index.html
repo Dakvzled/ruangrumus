@@ -16,14 +16,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet with Cache Buster -->
-  <link rel="stylesheet" href="css/styles.css?v=3.0.0">
+  <link rel="stylesheet" href="css/styles.css?v=4.0.0">
 
   <!-- Cache Invalidator Script: Auto-purge obsolete service worker caches -->
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'ruangrumus-v3') {
+          if (k !== 'ruangrumus-v4') {
             console.log('Purging obsolete cache:', k);
             caches.delete(k);
           }
@@ -83,12 +83,13 @@
         <div id="nav-class-badge"></div>
 
         <!-- QA Test Center Trigger Button -->
-        <button onclick="RuangRumusQA.openQAModal()" title="Pusat Pengujian QA Otomatis" class="p-2 rounded-xl text-purple-300 hover:text-white hover:bg-purple-900/50 border border-purple-800/50 transition">
-          <span class="text-xs font-mono font-bold bg-purple-900/60 text-amber-300 px-1.5 py-0.5 rounded border border-purple-700/60">QA Test</span>
+        <button onclick="RuangRumusQA.openQAModal()" title="Pusat Pengujian QA Otomatis" class="px-3 py-1.5 rounded-full text-xs font-mono font-bold text-amber-300 bg-purple-900/50 hover:bg-purple-800/70 border border-purple-700/60 transition flex items-center gap-1.5">
+          <span>🧪</span>
+          <span>QA Test</span>
         </button>
 
         <!-- Aksesibilitas Button -->
-        <button onclick="RuangRumusUI.openAccessibilityModal()" title="Pengaturan Tampilan & Aksesibilitas" class="p-2 rounded-xl text-purple-300 hover:text-white hover:bg-purple-900/50 border border-purple-800/50 transition">
+        <button onclick="RuangRumusUI.openAccessibilityModal()" title="Pengaturan Tampilan & Aksesibilitas" class="p-2 rounded-full text-purple-300 hover:text-white hover:bg-purple-900/50 border border-purple-800/50 transition flex items-center justify-center">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
         </button>
 
@@ -377,17 +378,17 @@
                 Setiap formula yang kamu ketik diuji secara mandiri di peramban. Jika kamu lupa tanda sama dengan (=) atau salah memilih rentang koma vs titik dua, kamu langsung diberi tahu solusinya tanpa celaan.
               </p>
               
-              <div class="flex items-center gap-3">
+              <div class="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onclick="RuangRumusUI.startModule('modul-2')"
-                  class="btn-pill-yellow text-xs px-5 py-2.5 font-bold shadow-lg">
+                  class="btn-raycast-purple text-xs px-4 py-2 font-bold shadow-md">
                   Coba Simulator Lab Rumus →
                 </button>
                 <button
                   type="button"
                   onclick="RuangRumusQA.openQAModal()"
-                  class="px-4 py-2 text-xs font-semibold rounded-full border border-purple-400/40 text-purple-300 hover:bg-purple-900/40 transition">
+                  class="px-4 py-2 text-xs font-semibold rounded-xl border border-purple-700/50 text-purple-300 hover:text-white hover:bg-purple-900/40 transition">
                   Lihat Uji Mutu QA
                 </button>
               </div>
@@ -705,6 +706,48 @@
     </div>
   </div>
 
+  <!-- Modal: Profil & Akun Siswa/Guru -->
+  <div id="modal-profile" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-[#150c2a] rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-purple-800/60 text-slate-100">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-purple-900/50">
+        <h3 class="text-base font-bold text-white">Profil Pengguna</h3>
+        <button onclick="RuangRumusUI.closeProfileModal()" class="w-8 h-8 rounded-xl flex items-center justify-center text-purple-400 hover:text-white hover:bg-purple-900/50 text-base">✕</button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-purple-950/70 border border-purple-800/50">
+          <div class="w-12 h-12 rounded-2xl bg-purple-600/30 border border-purple-500/50 flex items-center justify-center text-xl font-bold text-amber-300">
+            👤
+          </div>
+          <div>
+            <h4 id="profile-modal-name" class="font-extrabold text-white text-sm">Nama Pengguna</h4>
+            <p id="profile-modal-role" class="text-xs text-purple-300/80">Peran</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="p-3 rounded-xl bg-purple-950/50 border border-purple-800/40">
+            <span class="text-purple-400 block text-[11px]">Kelas Aktif</span>
+            <span id="profile-modal-class" class="font-bold text-amber-300 font-mono">9A-ADW</span>
+          </div>
+          <div class="p-3 rounded-xl bg-purple-950/50 border border-purple-800/40">
+            <span class="text-purple-400 block text-[11px]">Total XP</span>
+            <span id="profile-modal-xp" class="font-bold text-amber-300 font-mono">0 XP</span>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col gap-2">
+          <button onclick="RuangRumusUI.closeProfileModal(); RuangRumusUI.openClassModal();" class="w-full py-2.5 rounded-xl border border-purple-700/60 bg-purple-900/40 text-purple-200 hover:text-white text-xs font-semibold transition">
+            Ganti / Gabung Kelas
+          </button>
+          <button onclick="RuangRumusUI.handleLogout()" class="w-full py-2.5 rounded-xl border border-red-500/40 bg-red-950/40 text-red-300 hover:bg-red-900/60 text-xs font-bold transition">
+            Keluar (Logout)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal: Aksesibilitas (WCAG 2.2) -->
   <div id="modal-accessibility" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 hidden">
     <div class="bg-[#150c2a] rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-purple-800/60 text-slate-100">
@@ -745,54 +788,6 @@
     <div class="bg-[#150c2a] rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-purple-800/60 text-slate-100 max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between pb-3 border-b border-purple-900/50">
         <div>
-          <span class="px-2 py-0.5 text-xs font-mono font-bold rounded bg-purple-500/20 text-amber-400 border border-purple-500/40">QA AUTOMATED RUNNER</span>
-          <h3 class="text-lg font-bold text-white mt-1">Pusat Pengujian Mutu Sistem RuangRumus</h3>
-        </div>
-        <button onclick="RuangRumusQA.closeQAModal()" class="text-purple-400 hover:text-white text-lg">✕</button>
-      </div>
-
-      <div class="py-3 text-xs text-purple-200/80">
-        Menjalankan 34 skenario uji mencakup: <strong>Autentikasi & Sesi</strong>, <strong>Formula Engine (SUM, AVG, MAX, MIN, IF, COUNTIF)</strong>, <strong>Klasifikasi Kesalahan E1-E6</strong>, <strong>Saved Class</strong>, dan <strong>Formula Skor Modul</strong>.
-      </div>
-
-      <div class="flex items-center gap-3 mb-3">
-        <button onclick="RuangRumusQA.runAllTests()" class="btn-pill-yellow px-5 py-2 text-xs font-extrabold shadow-md">
-          ▶ Jalankan Seluruh Uji QA
-        </button>
-        <span id="qa-suite-status" class="text-xs font-semibold text-purple-300">Siap diuji...</span>
-      </div>
-
-      <!-- Test Output Terminal -->
-      <div id="qa-test-results-log" class="flex-1 bg-black/70 text-slate-100 font-mono text-xs p-4 rounded-2xl overflow-y-auto space-y-1.5 min-h-[220px] border border-purple-900/60">
-        <p class="text-purple-400">// Klik "Jalankan Seluruh Uji QA" untuk memulai verifikasi sistem...</p>
-      </div>
-    </div>
-  </div>
-          </div>
-        </div>
-
-        <div class="pt-2 border-t border-slate-100">
-          <label class="flex items-center justify-between cursor-pointer">
-            <span class="font-bold text-slate-700">Mode Kontras Tinggi (≥ 4.5:1)</span>
-            <input type="checkbox" onchange="RuangRumusUI.toggleHighContrast(this.checked)" class="rounded text-indigo-600" />
-          </label>
-        </div>
-
-        <div class="pt-2 border-t border-slate-100">
-          <label class="flex items-center justify-between cursor-pointer">
-            <span class="font-bold text-slate-700">Efek Suara Sintetis (Web Audio)</span>
-            <input type="checkbox" checked onchange="RuangRumusUI.toggleSound(this.checked)" class="rounded text-indigo-600" />
-          </label>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: QA Test Suite Runner -->
-  <div id="modal-qa-runner" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
-    <div class="bg-[#150c2a] rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-purple-800/60 text-slate-100 max-h-[90vh] flex flex-col">
-      <div class="flex items-center justify-between pb-3 border-b border-purple-900/50">
-        <div>
           <span class="px-2.5 py-0.5 text-xs font-mono font-bold rounded-lg bg-purple-500/20 text-amber-400 border border-purple-500/40">QA AUTOMATED RUNNER</span>
           <h3 class="text-lg font-black text-white mt-1">Pusat Pengujian Mutu Sistem RuangRumus</h3>
         </div>
@@ -818,13 +813,13 @@
   </div>
 
   <!-- =====================================================================
-       SCRIPTS (Cache-Busted v3.0.0)
+       SCRIPTS (Cache-Busted v4.0.0)
        ===================================================================== -->
-  <script src="js/engine.js?v=3.0.0"></script>
-  <script src="js/data.js?v=3.0.0"></script>
-  <script src="js/state.js?v=3.0.0"></script>
-  <script src="js/ui.js?v=3.0.0"></script>
-  <script src="js/qa-suite.js?v=3.0.0"></script>
+  <script src="js/engine.js?v=4.0.0"></script>
+  <script src="js/data.js?v=4.0.0"></script>
+  <script src="js/state.js?v=4.0.0"></script>
+  <script src="js/ui.js?v=4.0.0"></script>
+  <script src="js/qa-suite.js?v=4.0.0"></script>
 
   <script>
     // Initialize App

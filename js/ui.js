@@ -251,7 +251,13 @@ const RuangRumusUI = (() => {
             <button
               ${isLocked ? 'disabled' : ''}
               onclick="RuangRumusUI.startModule('${mod.id}')"
-              class="px-5 py-2.5 text-xs font-extrabold rounded-full ${isLocked ? 'bg-purple-950 text-purple-500 cursor-not-allowed border border-purple-900' : 'btn-pill-yellow'} transition-all duration-200 shadow-lg flex items-center gap-1.5 transform hover:scale-105 active:scale-95">
+              class="px-5 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 shadow-md ${
+                isLocked 
+                  ? 'bg-purple-950/70 text-purple-500 border border-purple-900/60 cursor-not-allowed' 
+                  : isCompleted
+                    ? 'border border-purple-600/60 bg-purple-900/50 hover:bg-purple-800/60 text-purple-200 hover:text-white'
+                    : 'btn-pill-yellow'
+              }">
               <span>${isCompleted ? 'Ulangi Modul' : 'Mulai Belajar'}</span>
               <span>→</span>
             </button>
@@ -518,16 +524,16 @@ const RuangRumusUI = (() => {
         <!-- Tombol Aksi -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-purple-900/50">
           <div class="flex items-center gap-2">
-            <button onclick="RuangRumusUI.triggerGradualHint()" class="px-4 py-2 text-xs font-bold rounded-full border border-amber-500/50 bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 transition">
+            <button onclick="RuangRumusUI.triggerGradualHint()" class="px-4 py-2 text-xs font-bold rounded-xl border border-amber-500/50 bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 transition flex items-center gap-1.5 shadow-sm">
               💡 Buka Petunjuk (${currentHintLevel}/3)
             </button>
-            <button onclick="RuangRumusUI.resetCurrentQuestion()" class="px-4 py-2 text-xs font-bold rounded-full border border-purple-700/60 bg-purple-900/40 text-purple-300 hover:text-white transition">
+            <button onclick="RuangRumusUI.resetCurrentQuestion()" class="px-4 py-2 text-xs font-bold rounded-xl border border-purple-700/60 bg-purple-900/40 text-purple-300 hover:text-white transition flex items-center gap-1.5 shadow-sm">
               🔄 Ulangi
             </button>
           </div>
 
           <div class="flex items-center gap-2">
-            <button onclick="RuangRumusUI.checkCurrentFormula()" class="btn-pill-yellow px-6 py-2.5 text-xs font-black shadow-lg">
+            <button onclick="RuangRumusUI.checkCurrentFormula()" class="btn-pill-yellow px-6 py-2 text-xs font-black shadow-md flex items-center gap-1.5">
               ✓ Periksa Jawaban
             </button>
           </div>
@@ -1020,7 +1026,7 @@ const RuangRumusUI = (() => {
               ${q.isCompleted
                 ? (q.claimed
                     ? `<span class="px-3 py-1.5 text-xs font-bold rounded-xl bg-purple-950/80 text-purple-400 border border-purple-800/60">Terklaim ✓</span>`
-                    : `<button onclick="RuangRumusUI.claimQuest('${q.id}')" class="btn-pill-yellow px-4 py-2 text-xs font-black shadow-lg animate-bounce">Klaim Hadiah</button>`)
+                    : `<button onclick="RuangRumusUI.claimQuest('${q.id}')" class="btn-pill-yellow px-4 py-1.5 text-xs font-black shadow-md">Klaim Hadiah</button>`)
                 : `<span class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-purple-950/70 text-purple-400 border border-purple-800/50">Sedang Berjalan</span>`
               }
             </div>
@@ -1277,12 +1283,6 @@ const RuangRumusUI = (() => {
     const modal = document.getElementById('modal-cheat-sheet');
     if (modal) {
       modal.classList.remove('hidden');
-      renderCheatSheetContent();
-      RuangRumusState.earnBadge('peneliti-rumus');
-      RuangRumusState.progressQuest('q-cheat-sheet', 1);
-    }
-  }
-      modal.classList.remove('hidden');
       const listEl = document.getElementById('cheat-sheet-list');
       if (listEl) {
         listEl.innerHTML = RuangRumusData.cheatSheet.map(item => `
@@ -1296,12 +1296,46 @@ const RuangRumusUI = (() => {
           </div>
         `).join('');
       }
+      RuangRumusState.earnBadge('peneliti-rumus');
+      RuangRumusState.progressQuest('q-cheat-sheet', 1);
     }
   }
 
   function closeCheatSheetModal() {
     const modal = document.getElementById('modal-cheat-sheet');
     if (modal) modal.classList.add('hidden');
+  }
+
+  function openProfileModal() {
+    const user = RuangRumusState.getCurrentUser();
+    if (!user) {
+      openAuthModal();
+      return;
+    }
+    const profileModal = document.getElementById('modal-profile');
+    if (profileModal) {
+      const nameEl = document.getElementById('profile-modal-name');
+      const roleEl = document.getElementById('profile-modal-role');
+      const classEl = document.getElementById('profile-modal-class');
+      const xpEl = document.getElementById('profile-modal-xp');
+      if (nameEl) nameEl.textContent = user.name || user.nickname || user.username;
+      if (roleEl) roleEl.textContent = user.role === 'guru' ? 'Guru Pendamping Informatika' : `Siswa (Absen: ${user.absen || '07'})`;
+      if (classEl) classEl.textContent = RuangRumusState.getCurrentClassCode() || '9A-ADW';
+      if (xpEl) xpEl.textContent = `${RuangRumusState.getXP()} XP (Lv. ${RuangRumusState.getLevel()})`;
+      profileModal.classList.remove('hidden');
+    }
+  }
+
+  function closeProfileModal() {
+    const modal = document.getElementById('modal-profile');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function handleLogout() {
+    RuangRumusState.logout();
+    closeProfileModal();
+    updateNavHeader();
+    switchView('view-beranda');
   }
 
   function openAccessibilityModal() {
@@ -1513,6 +1547,9 @@ const RuangRumusUI = (() => {
     closeCheatSheetModal,
     openAccessibilityModal,
     closeAccessibilityModal,
+    openProfileModal,
+    closeProfileModal,
+    handleLogout,
     setFontSize,
     toggleHighContrast,
     toggleSound,
