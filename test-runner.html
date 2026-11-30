@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QA Basic Test Suite Runner • RuangRumus</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen p-6 font-sans">
+  <div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="flex items-center justify-between pb-6 border-b border-slate-800 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="px-2 py-0.5 text-xs font-mono font-bold rounded bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">QA AUTOMATED RUNNER</span>
+          <span class="text-xs text-slate-400 font-mono">v1.0.0</span>
+        </div>
+        <h1 class="text-2xl font-bold text-white">Pengujian Mutu Sistem Pembelajaran RuangRumus</h1>
+        <p class="text-xs text-slate-400 mt-1">Verifikasi Otomatis: Autentikasi, Saved Class, Objective Quest, Formula Engine & Error Classifier E1-E6</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="index.html" class="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+          ← Buka Web App
+        </a>
+        <button onclick="runTests()" class="px-4 py-2 text-xs font-bold rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 transition shadow-lg shadow-indigo-600/30">
+          ▶ Jalankan Ulang Uji
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary KPI Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
+      <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+        <span class="text-xs text-slate-400 block font-mono">TOTAL TEST CASES</span>
+        <span id="kpi-total" class="text-2xl font-bold text-white font-mono mt-1">25</span>
+      </div>
+      <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+        <span class="text-xs text-emerald-400 block font-mono">PASSED</span>
+        <span id="kpi-passed" class="text-2xl font-bold text-emerald-400 font-mono mt-1">0</span>
+      </div>
+      <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+        <span class="text-xs text-red-400 block font-mono">FAILED</span>
+        <span id="kpi-failed" class="text-2xl font-bold text-red-400 font-mono mt-1">0</span>
+      </div>
+      <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+        <span class="text-xs text-indigo-400 block font-mono">SUCCESS RATE</span>
+        <span id="kpi-rate" class="text-2xl font-bold text-indigo-400 font-mono mt-1">0%</span>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full bg-slate-800 h-2 rounded-full mb-6 overflow-hidden">
+      <div id="test-progress-bar" class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-full transition-all duration-300" style="width: 0%;"></div>
+    </div>
+
+    <!-- Test Results Log -->
+    <div class="bg-slate-950 rounded-xl border border-slate-800 p-5 font-mono text-xs space-y-2">
+      <h3 class="text-slate-400 font-bold mb-3 uppercase tracking-wider text-[11px] pb-2 border-b border-slate-800">Detail Hasil Eksekusi Uji:</h3>
+      <div id="test-cases-list" class="space-y-1.5 max-h-[500px] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/qa-suite.js"></script>
+
+  <script>
+    async function runTests() {
+      const listEl = document.getElementById('test-cases-list');
+      listEl.innerHTML = '<p class="text-slate-500">// Memulai eksekusi tes...</p>';
+
+      const summary = await RuangRumusQA.runAllTests();
+      const results = RuangRumusQA.getResults();
+
+      document.getElementById('kpi-total').textContent = results.length;
+      document.getElementById('kpi-passed').textContent = summary.passed;
+      document.getElementById('kpi-failed').textContent = summary.failed;
+      const rate = Math.round((summary.passed / results.length) * 100);
+      document.getElementById('kpi-rate').textContent = `${rate}%`;
+      document.getElementById('test-progress-bar').style.width = `${rate}%`;
+
+      listEl.innerHTML = results.map(r => `
+        <div class="flex items-center justify-between p-2 rounded ${r.passed ? 'bg-slate-900/60 border border-slate-800/80' : 'bg-red-950/40 border border-red-800'}">
+          <div class="flex items-center gap-2">
+            <span class="${r.passed ? 'text-emerald-400' : 'text-red-400 font-bold'}">${r.passed ? '✓' : '✗'}</span>
+            <span class="text-slate-200">${r.name}</span>
+          </div>
+          <span class="text-[10px] ${r.passed ? 'text-emerald-400' : 'text-red-400 font-bold'}">${r.details}</span>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', runTests);
+  </script>
+</body>
+</html>

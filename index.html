@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="id" class="font-scale-normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="description" content="RuangRumus - Media Pembelajaran Pengolahan Data Spreadsheet Berbasis Web Progressive Web App untuk Siswa SMP Negeri 4 Surakarta">
+  <title>RuangRumus • Media Belajar Spreadsheet Informatika</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Web App Manifest for PWA -->
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- =====================================================================
+       TOP APP NAVIGATION HEADER
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand & Logo -->
+      <div class="flex items-center gap-3">
+        <a href="javascript:void(0)" onclick="RuangRumusUI.switchView('view-beranda')" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-indigo-200 group-hover:scale-105 transition-transform">
+            <!-- Spreadsheet Table Icon -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="3" y1="15" x2="21" y2="15"></line>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+              <line x1="15" y1="3" x2="15" y2="21"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-lg text-slate-900 tracking-tight">Ruang<span class="text-indigo-600">Rumus</span></span>
+              <span id="nav-offline-pill" class="px-2 py-0.5 text-xs rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1 font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Daring
+              </span>
+            </div>
+            <p class="text-[10px] text-slate-500 font-medium hidden sm:block">Informatika Fase D • SMPN 4 Surakarta</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs font-semibold text-slate-600">
+        <button onclick="RuangRumusUI.switchView('view-beranda')" class="px-3.5 py-1.5 rounded-lg hover:text-slate-900 hover:bg-white/80 transition">Beranda</button>
+        <button onclick="RuangRumusUI.switchView('view-peta-misi')" class="px-3.5 py-1.5 rounded-lg hover:text-slate-900 hover:bg-white/80 transition">Peta Misi</button>
+        <button onclick="RuangRumusUI.switchView('view-progres')" class="px-3.5 py-1.5 rounded-lg hover:text-slate-900 hover:bg-white/80 transition">Progres & Quest</button>
+        <button id="nav-link-teacher" onclick="RuangRumusUI.switchView('view-rekap-guru')" class="px-3.5 py-1.5 rounded-lg text-indigo-600 hover:bg-white/80 transition font-bold hidden">Rekap Guru</button>
+        <button onclick="RuangRumusUI.openSecretQuestionModal()" class="px-3 py-1.5 rounded-lg text-purple-700 hover:bg-purple-100/70 transition flex items-center gap-1">
+          <span>💌</span> Tanya Diam-diam
+        </button>
+      </nav>
+
+      <!-- Action Utilities (Class Switcher, Accessibility, QA Runner, Profile) -->
+      <div class="flex items-center gap-2">
+        <!-- Saved Class Switcher Pill -->
+        <div id="nav-class-badge"></div>
+
+        <!-- QA Test Center Trigger Button -->
+        <button onclick="RuangRumusQA.openQAModal()" title="Pusat Pengujian QA Otomatis" class="p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-slate-100 border border-slate-200 transition">
+          <span class="text-xs font-mono font-bold bg-indigo-50 text-indigo-700 px-1 py-0.5 rounded border border-indigo-200">QA Test</span>
+        </button>
+
+        <!-- Aksesibilitas Button -->
+        <button onclick="RuangRumusUI.openAccessibilityModal()" title="Pengaturan Tampilan & Aksesibilitas" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+        </button>
+
+        <!-- User Status / Auth -->
+        <div id="nav-user-status"></div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN VIEW CONTAINER (SPA)
+       ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+
+    <!-- -----------------------------------------------------------------
+         VIEW 1: BERANDA (HOME)
+         ----------------------------------------------------------------- -->
+    <section id="view-beranda" class="app-view">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2 pb-8">
+        
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-5 text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold">
+            <span>✨</span> Informatika Kelas IX • Kurikulum Merdeka
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+            Berani coba, <br class="hidden sm:block"/>
+            berani salah, <br class="hidden sm:block"/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600">jadi paham.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
+            Ruang belajar pengolahan data spreadsheet yang aman dan tidak menghakimi. Salah ketik rumus? Sistem langsung menjelaskan penyebabnya secara spesifik dan bertahap.
+          </p>
+
+          <!-- Mascot Rumi Speech Intro -->
+          <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm max-w-lg">
+            <!-- Mascot Rumi SVG -->
+            <div class="rumi-mascot w-14 h-14 shrink-0 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-200">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+                <circle cx="8" cy="11" r="1.5" fill="currentColor"></circle>
+                <circle cx="16" cy="11" r="1.5" fill="currentColor"></circle>
+                <path d="M9 15c1 1 2 1.5 3 1.5s2-.5 3-1.5"></path>
+                <line x1="12" y1="2" x2="12" y2="5"></line>
+              </svg>
+            </div>
+            <div class="text-xs text-slate-700 space-y-1">
+              <p class="font-bold text-slate-900">Halo! Aku Rumi, asisten belajarmu.</p>
+              <p class="text-slate-600">Di RuangRumus, tidak ada nilai yang dikurangi jika kamu salah mencoba. Kita belajar dari kesalahan bersama-sama!</p>
+            </div>
+          </div>
+
+          <!-- Feature badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="p-3 bg-white rounded-xl border border-slate-200 text-xs">
+              <span class="font-bold block text-indigo-700">🧪 Lab Rumus</span>
+              <span class="text-slate-500 text-[11px]">Umpan balik E1-E6</span>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-slate-200 text-xs">
+              <span class="font-bold block text-purple-700">💌 Tanya Anonim</span>
+              <span class="text-slate-500 text-[11px]">Bebas rasa malu</span>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-slate-200 text-xs">
+              <span class="font-bold block text-emerald-700">🌱 Bank Sampah</span>
+              <span class="text-slate-500 text-[11px]">Kasus Adiwiyata</span>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-slate-200 text-xs">
+              <span class="font-bold block text-orange-700">⚡ PWA Luring</span>
+              <span class="text-slate-500 text-[11px]">Bisa tanpa internet</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Entry Card: Masuk Cepat / Resume -->
+        <div class="lg:col-span-5">
+          
+          <!-- Card: Masuk Cepat (Guest Session Tanpa Akun Ribet) -->
+          <div id="home-guest-card" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-md">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">Masuk Cepat Siswa</h3>
+                <p class="text-xs text-slate-500">Mulai belajar langsung tanpa registrasi email</p>
+              </div>
+              <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Aman & Privat
+              </span>
+            </div>
+
+            <form onsubmit="RuangRumusUI.handleQuickGuestLogin(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Panggilan:</label>
+                <input type="text" id="guest-nickname" placeholder="Contoh: Dhani" required class="w-full px-3.5 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Kelas:</label>
+                  <select id="guest-class" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none font-medium">
+                    <option value="9A-ADW">IX-A (Adiwiyata)</option>
+                    <option value="9B-KOMP">IX-B (Lab Komputer 1)</option>
+                    <option value="9C-TIK">IX-C (Informatika TIK)</option>
+                    <option value="9D-RUMUS">IX-D (Reguler)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Absen:</label>
+                  <input type="number" id="guest-absen" min="1" max="40" placeholder="07" required class="w-full px-3.5 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" />
+                </div>
+              </div>
+
+              <!-- Piagam Belajar 3 Janji -->
+              <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 text-xs space-y-2">
+                <span class="font-bold text-indigo-900 flex items-center gap-1.5">
+                  <span>📜</span> Janji Piagam Belajar:
+                </span>
+                <label class="flex items-start gap-2 text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="guest-charter" checked class="mt-0.5 rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span class="text-[11px] leading-tight">Saya berjanji berani mencoba rumus, tidak takut salah, dan berkomunikasi dengan santun di kelas.</span>
+                </label>
+              </div>
+
+              <div class="pt-2 flex flex-col gap-2">
+                <button type="submit" class="w-full py-2.5 text-xs font-bold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-md transition">
+                  Mulai Misi Belajar →
+                </button>
+                <button type="button" onclick="RuangRumusUI.switchView('view-cek-awal')" class="w-full py-2 text-xs font-semibold rounded-xl border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition">
+                  📝 Coba Cek Awal (5 Menit)
+                </button>
+              </div>
+            </form>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 text-center">
+              <button onclick="RuangRumusUI.openAuthModal()" class="text-xs font-medium text-slate-500 hover:text-indigo-600">
+                Punya akun terdaftar atau Akun Guru? <span class="font-bold underline">Masuk di sini</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card: Sesi Aktif Resume -->
+          <div id="home-resume-card" class="hidden bg-white rounded-2xl border border-indigo-200 p-6 shadow-md text-left">
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 inline-block mb-3">
+              Sesi Sedang Aktif
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 mb-1">Selamat datang, <span id="home-user-name">Siswa</span>!</h3>
+            <p class="text-xs text-slate-500 mb-5">Kamu terdaftar di kelas <strong id="home-user-class" class="text-indigo-600">9A-ADW</strong>.</p>
+
+            <div class="space-y-3">
+              <button onclick="RuangRumusUI.switchView('view-peta-misi')" class="w-full py-3 text-xs font-bold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-md transition flex items-center justify-center gap-2">
+                🚀 Lanjutkan Misi Pembelajaran
+              </button>
+              <button onclick="RuangRumusUI.switchView('view-progres')" class="w-full py-2.5 text-xs font-bold rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+                🏆 Buka Quest & Lencana
+              </button>
+              <button onclick="RuangRumusState.logout(); RuangRumusUI.renderHome(); RuangRumusUI.updateNavHeader();" class="w-full py-1.5 text-xs text-slate-400 hover:text-red-600 transition">
+                Ganti Siswa / Keluar Sesi
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------
+         VIEW 2: PETA MISI (MISSION ROADMAP)
+         ----------------------------------------------------------------- -->
+    <section id="view-peta-misi" class="app-view hidden">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Peta Misi Pembelajaran</span>
+          <h2 class="text-2xl font-bold text-slate-900">Pilih Modul Misi Hari Ini</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Selesaikan setiap segmen 20 menit: Amati, Tiru di Lab Rumus, Ubah, dan Tiket Keluar.</p>
+        </div>
+
+        <!-- XP & Level Badge Box -->
+        <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-xs flex items-center gap-4">
+          <div class="text-right">
+            <span id="map-level-badge" class="px-2 py-0.5 text-xs font-extrabold rounded bg-indigo-100 text-indigo-700">Lv. 1</span>
+            <p id="map-xp-text" class="text-xs font-bold text-slate-800 mt-1">150 XP</p>
+          </div>
+          <div class="w-24 bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+            <div id="map-xp-bar" class="bg-indigo-600 h-full rounded-full transition-all duration-500" style="width: 50%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modules Cards Grid -->
+      <div id="mission-map-cards" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8"></div>
+    </section>
+
+    <!-- -----------------------------------------------------------------
+         VIEW 3: MODUL INTERAKTIF (SPARK -> OBSERVE -> IMITATE -> MODIFY -> EXIT TICKET -> RESULT)
+         ----------------------------------------------------------------- -->
+    <section id="view-modul" class="app-view hidden">
+      <!-- Breadcrumb & Step Navigation Header -->
+      <div class="mb-5 flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-200">
+        <div>
+          <button onclick="RuangRumusUI.switchView('view-peta-misi')" class="text-xs font-semibold text-indigo-600 hover:underline flex items-center gap-1 mb-1">
+            ← Kembali ke Peta Misi
+          </button>
+          <h2 id="module-title-header" class="text-xl font-bold text-slate-900">Modul Belajar</h2>
+          <p id="module-target-sub" class="text-xs text-slate-500 font-medium"></p>
+        </div>
+
+        <!-- 5 Steps Horizontal Navigator -->
+        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs overflow-x-auto">
+          <button id="seg-tab-spark" onclick="RuangRumusUI.setModuleSegment('spark')" class="px-3 py-1.5 font-bold rounded-lg bg-indigo-600 text-white">1. Pemantik</button>
+          <button id="seg-tab-observe" onclick="RuangRumusUI.setModuleSegment('observe')" class="px-3 py-1.5 font-medium rounded-lg text-slate-600 hover:bg-slate-200">2. Amati</button>
+          <button id="seg-tab-imitate" onclick="RuangRumusUI.setModuleSegment('imitate')" class="px-3 py-1.5 font-medium rounded-lg text-slate-600 hover:bg-slate-200">3. Lab Rumus (Tiru)</button>
+          <button id="seg-tab-modify" onclick="RuangRumusUI.setModuleSegment('modify')" class="px-3 py-1.5 font-medium rounded-lg text-slate-600 hover:bg-slate-200">4. Ubah</button>
+          <button id="seg-tab-exitTicket" onclick="RuangRumusUI.setModuleSegment('exitTicket')" class="px-3 py-1.5 font-medium rounded-lg text-slate-600 hover:bg-slate-200">5. Tiket Keluar</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Content Area -->
+      <div id="module-content-area"></div>
+    </section>
+
+    <!-- -----------------------------------------------------------------
+         VIEW 4: PROGRES, QUESTS & LENCANA
+         ----------------------------------------------------------------- -->
+    <section id="view-progres" class="app-view hidden">
+      <div class="mb-6 pb-4 border-b border-slate-200">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Pusat Prestasi Belajar</span>
+        <h2 class="text-2xl font-bold text-slate-900">Objective Quest & Koleksi Lencana</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Selesaikan tantangan harian dan raih lencana penghargaan tanpa sistem perankingan beracun.</p>
+      </div>
+
+      <!-- Quest List -->
+      <div class="mb-8">
+        <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span>🎯</span> Objective Quests Aktif
+        </h3>
+        <div id="quests-list-container" class="space-y-3"></div>
+      </div>
+
+      <!-- Badges Showcase -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span>🛡️</span> Lemari Lencana Penghargaan
+        </h3>
+        <div id="badges-grid-container" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------
+         VIEW 5: REKAP GURU (TEACHER DASHBOARD)
+         ----------------------------------------------------------------- -->
+    <section id="view-rekap-guru" class="app-view hidden">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Dashboard Evaluasi & Remedial</span>
+          <h2 id="teacher-active-class-title" class="text-2xl font-bold text-slate-900">Rekap Kelas</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Pantau ketuntasan modul, kesalahan dominan siswa, dan pertanyaan anonim.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="RuangRumusUI.openClassModal()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 hover:bg-slate-50">
+            Ganti Kelas Pantauan
+          </button>
+          <button onclick="RuangRumusUI.exportSubmissionsCSV()" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs flex items-center gap-1.5">
+            📥 Ekspor CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="bg-white p-4 rounded-xl border border-slate-200">
+          <span class="text-xs text-slate-500 font-medium">Total Siswa Menyelesaikan</span>
+          <h3 id="kpi-total-subs" class="text-2xl font-extrabold text-slate-900 mt-1">0</h3>
+          <span class="text-[11px] text-slate-400">Pengiriman Kartu Hasil</span>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200">
+          <span class="text-xs text-slate-500 font-medium">Tingkat Ketuntasan Kelas</span>
+          <h3 id="kpi-pass-rate" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</h3>
+          <span class="text-[11px] text-emerald-700 font-medium">Target Penelitian: ≥ 85%</span>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200">
+          <span class="text-xs text-slate-500 font-medium">Rata-rata Skor Modul</span>
+          <h3 id="kpi-avg-score" class="text-2xl font-extrabold text-indigo-600 mt-1">0</h3>
+          <span class="text-[11px] text-slate-400">Skor Gabungan (Ubah + Tiket)</span>
+        </div>
+      </div>
+
+      <!-- Two Columns: Submissions Table & Questions Inbox -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Table -->
+        <div class="lg:col-span-8 bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <h4 class="text-sm font-bold text-slate-900 mb-3">Tabel Pengiriman Siswa (Kode Absen)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
+                  <th class="py-2 px-3">Absen</th>
+                  <th class="py-2 px-3">Nama</th>
+                  <th class="py-2 px-3">Modul</th>
+                  <th class="py-2 px-3">Skor</th>
+                  <th class="py-2 px-3">Error Dominan</th>
+                  <th class="py-2 px-3">Keyakinan</th>
+                  <th class="py-2 px-3">Waktu</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-submissions-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Anonymous Questions Inbox -->
+        <div class="lg:col-span-4 bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <h4 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1.5">
+            <span>💌</span> Kotak Tanya Diam-diam
+          </h4>
+          <p class="text-xs text-slate-500 mb-3">Pertanyaan tanpa nama dari siswa untuk bahan simpulan guru:</p>
+          <div id="teacher-questions-list" class="space-y-2 max-h-96 overflow-y-auto"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------
+         VIEW 6: CEK AWAL (5 MENIT DIAGNOSTIK)
+         ----------------------------------------------------------------- -->
+    <section id="view-cek-awal" class="app-view hidden">
+      <div id="diagnostic-container"></div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="mt-auto border-t border-slate-200 bg-white py-6 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="font-bold text-slate-700">RuangRumus • Media Pembelajaran Pengolahan Data Spreadsheet</p>
+        <p class="text-[11px]">Dikembangkan oleh Ahmad Dhani Kusuma (K3524003) • FKIP Universitas Negeri Sebelas Maret (2026)</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="RuangRumusUI.openCheatSheetModal()" class="hover:text-indigo-600">Kartu Pengingat</button>
+        <button onclick="RuangRumusUI.openSecretQuestionModal()" class="hover:text-indigo-600">Tanya Diam-diam</button>
+        <button onclick="RuangRumusQA.openQAModal()" class="text-indigo-600 font-bold hover:underline">QA Test Center</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODALS
+       ===================================================================== -->
+
+  <!-- Modal: Auth (Login & Register) -->
+  <div id="modal-auth" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900">Masuk ke RuangRumus</h3>
+        <button onclick="RuangRumusUI.closeAuthModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="flex border-b border-slate-200 mb-4 text-xs font-bold">
+        <button id="auth-tab-btn-login" onclick="document.getElementById('auth-form-login').classList.remove('hidden'); document.getElementById('auth-form-register').classList.add('hidden');" class="flex-1 py-2 text-indigo-600 border-b-2 border-indigo-600">Masuk Akun</button>
+        <button id="auth-tab-btn-reg" onclick="document.getElementById('auth-form-login').classList.add('hidden'); document.getElementById('auth-form-register').classList.remove('hidden');" class="flex-1 py-2 text-slate-500 hover:text-slate-800">Daftar Akun Baru</button>
+      </div>
+
+      <!-- Form Login -->
+      <form id="auth-form-login" onsubmit="event.preventDefault(); RuangRumusUI.handleAuthSubmit('login')" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pengguna / Email:</label>
+          <input type="text" id="auth-login-user" value="guru" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500" required />
+          <span class="text-[10px] text-slate-400">Demo akun guru: "guru" atau siswa: "dhani"</span>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi:</label>
+          <input type="password" id="auth-login-pass" value="password123" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500" required />
+          <span class="text-[10px] text-slate-400">Demo sandi guru: "password123", siswa: "siswa123"</span>
+        </div>
+        <button type="submit" class="w-full py-2.5 text-xs font-bold bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition">
+          Masuk Sekarang →
+        </button>
+      </form>
+
+      <!-- Form Register -->
+      <form id="auth-form-register" onsubmit="event.preventDefault(); RuangRumusUI.handleAuthSubmit('register')" class="space-y-3 hidden">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap:</label>
+          <input type="text" id="auth-reg-name" placeholder="Ahmad Dhani" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg outline-none" required />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pengguna (Username):</label>
+          <input type="text" id="auth-reg-user" placeholder="dhanik" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg outline-none" required />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Peran:</label>
+            <select id="auth-reg-role" class="w-full px-2 py-2 text-xs border border-slate-300 rounded-lg outline-none">
+              <option value="siswa">Siswa</option>
+              <option value="guru">Guru</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kelas:</label>
+            <input type="text" id="auth-reg-class" value="9A-ADW" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">No. Absen:</label>
+            <input type="number" id="auth-reg-absen" value="07" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi:</label>
+            <input type="password" id="auth-reg-pass" value="123456" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg outline-none" required />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 text-xs font-bold bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition">
+          Buat Akun Terdaftar →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Saved Class Management & Switcher -->
+  <div id="modal-class" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Kelas Tersimpan</h3>
+          <p class="text-xs text-slate-500">Pilih atau gabung kelas pembelajaran aktif</p>
+        </div>
+        <button onclick="RuangRumusUI.closeClassModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+
+      <!-- Enrolled Classes List -->
+      <div id="class-list-container" class="space-y-2 mb-4 max-h-60 overflow-y-auto"></div>
+
+      <!-- Join Class Form -->
+      <div class="pt-3 border-t border-slate-100">
+        <label class="block text-xs font-bold text-slate-700 mb-1">Gabung Kelas Baru dengan Kode:</label>
+        <div class="flex gap-2">
+          <input type="text" id="join-class-input" placeholder="Misal: 9B-KOMP" class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg uppercase font-mono outline-none" />
+          <button onclick="RuangRumusUI.joinClassByCode()" class="px-4 py-2 text-xs font-bold bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Gabung</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Kotak Tanya Diam-diam (Anonymous Question Box) -->
+  <div id="modal-secret-question" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-lg">💌</span>
+          <h3 class="text-base font-bold text-slate-900">Kotak Tanya Diam-diam</h3>
+        </div>
+        <button onclick="RuangRumusUI.closeSecretQuestionModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+        Punya bagian rumus yang belum kamu pahami tapi malu bertanya di depan kelas? Tuliskan di sini. Pertanyaanmu akan terkirim ke dashboard guru <strong>tanpa nama dan nomor absen</strong>.
+      </p>
+
+      <div class="space-y-3">
+        <textarea id="secret-question-input" rows="4" placeholder="Pak, saya masih bingung cara membedakan titik koma dan titik dua pada rumus..." class="w-full p-3 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+        
+        <div class="flex items-center justify-between pt-2">
+          <span class="text-[11px] text-slate-400">🔒 Dijamin 100% Anonim</span>
+          <button onclick="RuangRumusUI.sendSecretQuestion()" class="px-5 py-2 text-xs font-bold bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition">
+            Kirim Pertanyaan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Kartu Pengingat Rumus (Cheat Sheet) -->
+  <div id="modal-cheat-sheet" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg">📖</span>
+          <h3 class="text-base font-bold text-slate-900">Kartu Pengingat Rumus Cepat</h3>
+        </div>
+        <button onclick="RuangRumusUI.closeCheatSheetModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+
+      <div id="cheat-sheet-list" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Aksesibilitas (WCAG 2.2) -->
+  <div id="modal-accessibility" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-slate-900">Pengaturan Aksesibilitas</h3>
+        <button onclick="RuangRumusUI.closeAccessibilityModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-2">Ukuran Huruf Tampilan:</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="RuangRumusUI.setFontSize('normal')" class="py-2 rounded-lg border border-slate-300 font-bold hover:bg-slate-50">Normal</button>
+            <button onclick="RuangRumusUI.setFontSize('large')" class="py-2 rounded-lg border border-slate-300 font-bold hover:bg-slate-50">Besar</button>
+            <button onclick="RuangRumusUI.setFontSize('xlarge')" class="py-2 rounded-lg border border-slate-300 font-bold hover:bg-slate-50">Ekstra</button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100">
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="font-bold text-slate-700">Mode Kontras Tinggi (≥ 4.5:1)</span>
+            <input type="checkbox" onchange="RuangRumusUI.toggleHighContrast(this.checked)" class="rounded text-indigo-600" />
+          </label>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100">
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="font-bold text-slate-700">Efek Suara Sintetis (Web Audio)</span>
+            <input type="checkbox" checked onchange="RuangRumusUI.toggleSound(this.checked)" class="rounded text-indigo-600" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: QA Test Suite Runner -->
+  <div id="modal-qa-runner" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div>
+          <span class="px-2 py-0.5 text-xs font-mono font-bold rounded bg-indigo-100 text-indigo-700">QA Automated Suite</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-1">Pusat Pengujian Mutu Perangkat Lunak</h3>
+        </div>
+        <button onclick="RuangRumusQA.closeQAModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+
+      <div class="py-3 text-xs text-slate-600">
+        Menjalankan rangkaian uji otomatis mencakup: <strong>Autentikasi & Session</strong>, <strong>Formula Engine (SUM, AVG, IF, COUNTIF)</strong>, <strong>Klasifikasi Error E1-E6</strong>, <strong>Saved Class Lifecycle</strong>, dan <strong>Perhitungan Skor Modul</strong>.
+      </div>
+
+      <div class="flex items-center gap-3 mb-3">
+        <button onclick="RuangRumusQA.runAllTests()" class="px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm">
+          ▶ Jalankan Seluruh Uji QA
+        </button>
+        <span id="qa-suite-status" class="text-xs font-semibold text-slate-500">Siap diuji...</span>
+      </div>
+
+      <!-- Test Output Terminal -->
+      <div id="qa-test-results-log" class="flex-1 bg-slate-900 text-slate-100 font-mono text-xs p-4 rounded-xl overflow-y-auto space-y-1.5 min-h-[220px]">
+        <p class="text-slate-400">// Klik "Jalankan Seluruh Uji QA" untuk memulai verifikasi sistem...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPTS
+       ===================================================================== -->
+  <script src="js/engine.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/qa-suite.js"></script>
+
+  <script>
+    // Initialize App
+    document.addEventListener('DOMContentLoaded', () => {
+      RuangRumusUI.init();
+
+      // Register Service Worker for PWA (Luring Mode)
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('RuangRumus Service Worker terdaftar (Scope):', reg.scope))
+          .catch(err => console.log('Service worker registration note:', err));
+      }
+    });
+  </script>
+</body>
+</html>
