@@ -1,10 +1,10 @@
 /* ==========================================================================
-   RuangRumus - Stylesheet Utama & Design System
+   RuangRumus - Stylesheet Utama & Design System (Raycast Dark Purple & Amber)
    Mengacu pada WCAG 2.2 Aksesibilitas, Kontras Minimal 4.5:1, dan Tata Letak Responsif
-   Palet: Indigo (#4F46E5), Koral (#F97316), Emerald (#10B981), Amber (#D97706)
+   Palet: Neon Purple (#7C3AED / #A855F7), Bright Yellow (#FACC15), Coral Orange (#F97316)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800;900&display=swap');
 
 :root {
   --primary-50: #1e1035;
@@ -27,12 +27,12 @@
   --warning-amber: #d97706;
   --warning-bg: rgba(217, 119, 6, 0.2);
 
-  --surface-bg: #0c071e;
+  --surface-bg: #070314;
   --surface-card: #150c2a;
-  --surface-border: rgba(168, 85, 247, 0.25);
+  --surface-border: rgba(168, 85, 247, 0.35);
   --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-light: #cbd5e1;
+  --text-muted: #c4b5fd;
+  --text-light: #e9d5ff;
 
   --font-heading: 'Poppins', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
@@ -40,6 +40,12 @@
 
   --base-font-size: 16px;
   --touch-target: 44px;
+}
+
+/* Zero-White Enforcer */
+html, body {
+  background-color: #070314 !important;
+  color: #f8fafc !important;
 }
 
 /* Accessibility: Font Scaling */
@@ -78,12 +84,13 @@ body {
   font-family: var(--font-body);
   font-size: var(--base-font-size);
   color: var(--text-main);
-  background-color: #0c071e;
+  background-color: #070314 !important;
   background-image: 
-    radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.24) 0%, transparent 45%),
-    radial-gradient(circle at 85% 25%, rgba(250, 204, 21, 0.14) 0%, transparent 40%),
-    radial-gradient(circle at 50% 80%, rgba(249, 115, 22, 0.14) 0%, transparent 50%);
-  background-attachment: fixed;
+    radial-gradient(circle at 50% -10%, rgba(139, 92, 246, 0.38) 0%, rgba(124, 58, 237, 0.18) 35%, transparent 70%),
+    radial-gradient(circle at 10% 25%, rgba(99, 102, 241, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 90% 70%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(124, 58, 237, 0.22) 0%, transparent 60%) !important;
+  background-attachment: fixed !important;
   line-height: 1.6;
   min-height: 100vh;
   display: flex;
@@ -334,18 +341,19 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Glass Card Purple Utility (Raycast Theme) */
 .glass-card-purple {
-  background: rgba(22, 13, 44, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(168, 85, 247, 0.28);
-  border-radius: 1.25rem;
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
-  color: #f8fafc;
+  background: rgba(18, 9, 38, 0.88) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(168, 85, 247, 0.32) !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.75), 0 0 25px rgba(124, 58, 237, 0.15) !important;
+  color: #f8fafc !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.2s ease;
 }
 
 .glass-card-purple:hover {
-  border-color: rgba(216, 180, 254, 0.5);
-  box-shadow: 0 25px 50px -12px rgba(124, 58, 237, 0.35);
+  border-color: rgba(250, 204, 21, 0.65) !important;
+  box-shadow: 0 25px 50px -10px rgba(124, 58, 237, 0.4), 0 0 30px rgba(250, 204, 21, 0.25) !important;
 }
 
 /* ==========================================================================
@@ -358,18 +366,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .badge-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 15px 30px -5px rgba(124, 58, 237, 0.3);
 }
 
 .badge-card.unearned {
   filter: grayscale(100%);
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
 .badge-card.unearned:hover {
-  filter: grayscale(70%);
-  opacity: 0.8;
+  filter: grayscale(40%);
+  opacity: 0.85;
 }
 
 /* ==========================================================================
@@ -380,15 +388,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .sync-row.is-broken {
-  background-color: #fee2e2 !important;
-  color: #991b1b;
-  border-left: 4px solid #ef4444;
+  background-color: rgba(239, 68, 68, 0.25) !important;
+  color: #fca5a5 !important;
+  border-left: 4px solid #ef4444 !important;
 }
 
 .sync-row.is-healthy {
-  background-color: #d1fae5 !important;
-  color: #065f46;
-  border-left: 4px solid #10b981;
+  background-color: rgba(16, 185, 129, 0.25) !important;
+  color: #6ee7b7 !important;
+  border-left: 4px solid #10b981 !important;
 }
 
 /* ==========================================================================
@@ -401,8 +409,8 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  border-radius: 8px;
-  padding: 8px 18px;
+  border-radius: 9999px;
+  padding: 8px 20px;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.15s ease;
   cursor: pointer;
   user-select: none;
@@ -410,7 +418,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .btn-interactive:hover {
   transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 10px 20px -5px rgba(124, 58, 237, 0.25);
+  box-shadow: 0 10px 20px -5px rgba(124, 58, 237, 0.35);
 }
 
 .btn-interactive:active {
@@ -419,36 +427,37 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Yellow Pill Button (VerbalizeIt Style) */
 .btn-pill-yellow {
-  background-color: var(--accent-yellow);
-  color: #0f172a;
-  font-weight: 700;
-  border-radius: 9999px;
-  padding: 10px 24px;
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.15s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
+  background-color: var(--accent-yellow) !important;
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  border-radius: 9999px !important;
+  padding: 11px 26px !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.15s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 6px 18px rgba(250, 204, 21, 0.45) !important;
 }
 
 .btn-pill-yellow:hover {
-  background-color: var(--accent-yellow-hover);
-  transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 8px 24px rgba(250, 204, 21, 0.45);
+  background-color: var(--accent-yellow-hover) !important;
+  transform: translateY(-2px) scale(1.05) !important;
+  box-shadow: 0 10px 28px rgba(250, 204, 21, 0.6) !important;
 }
 
 .btn-pill-yellow:active {
-  transform: scale(0.97);
+  transform: scale(0.97) !important;
 }
 
-/* Raycast-Inspired Playground Card (Image 2) */
+/* Raycast-Inspired Playground Card (Image 4 - Rich Purple Stage) */
 .raycast-playground {
-  background: radial-gradient(circle at 25% 20%, rgba(124, 58, 237, 0.28) 0%, transparent 45%),
-              radial-gradient(circle at 85% 75%, rgba(249, 115, 22, 0.2) 0%, transparent 40%),
-              radial-gradient(circle at 60% 40%, rgba(250, 204, 21, 0.12) 0%, transparent 50%),
-              linear-gradient(135deg, #09090b 0%, #150d2a 50%, #030712 100%);
-  border: 1px solid rgba(168, 85, 247, 0.25);
-  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5), 0 0 40px -10px rgba(124, 58, 237, 0.3);
+  background: 
+    radial-gradient(ellipse at 80% 35%, rgba(168, 85, 247, 0.75) 0%, rgba(124, 58, 237, 0.45) 30%, transparent 65%),
+    radial-gradient(ellipse at 20% 70%, rgba(249, 115, 22, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(250, 204, 21, 0.18) 0%, transparent 60%),
+    linear-gradient(135deg, #120526 0%, #29084e 40%, #581c87 70%, #15062a 100%) !important;
+  border: 1px solid rgba(192, 132, 252, 0.45) !important;
+  box-shadow: 0 30px 75px -15px rgba(0, 0, 0, 0.85), 0 0 50px rgba(124, 58, 237, 0.4) !important;
 }
 
 .raycast-card-hover {

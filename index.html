@@ -15,19 +15,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css">
+  <!-- Custom Stylesheet with Cache Buster -->
+  <link rel="stylesheet" href="css/styles.css?v=3.0.0">
+
+  <!-- Cache Invalidator Script: Auto-purge obsolete service worker caches -->
+  <script>
+    if ('caches' in window) {
+      caches.keys().then(keys => {
+        keys.forEach(k => {
+          if (k !== 'ruangrumus-v3') {
+            console.log('Purging obsolete cache:', k);
+            caches.delete(k);
+          }
+        });
+      });
+    }
+  </script>
 
   <!-- Web App Manifest for PWA -->
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.json">
 </head>
-<body class="bg-[#0c071e] text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-purple-500 selection:text-white">
+<body class="bg-[#070314] text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-amber-400 selection:text-slate-950">
 
   <!-- =====================================================================
        TOP APP NAVIGATION HEADER (RAYCAST DARK THEME)
        ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-[#0c071e]/90 backdrop-blur-xl border-b border-purple-900/40 shadow-xl">
+  <header class="sticky top-0 z-40 bg-[#070314]/90 backdrop-blur-xl border-b border-purple-900/40 shadow-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       
       <!-- Brand & Logo -->
@@ -61,9 +75,6 @@
         <button onclick="RuangRumusUI.switchView('view-peta-misi')" class="px-4 py-1.5 rounded-full hover:text-white hover:bg-purple-800/60 transition">Peta Misi</button>
         <button onclick="RuangRumusUI.switchView('view-progres')" class="px-4 py-1.5 rounded-full hover:text-white hover:bg-purple-800/60 transition">Progres & Quest</button>
         <button id="nav-link-teacher" onclick="RuangRumusUI.switchView('view-rekap-guru')" class="px-4 py-1.5 rounded-full text-amber-300 hover:bg-purple-800/60 transition font-bold hidden">Rekap Guru</button>
-        <button onclick="RuangRumusUI.openSecretQuestionModal()" class="px-4 py-1.5 rounded-full text-orange-400 hover:bg-orange-950/50 transition flex items-center gap-1">
-          <span>💌</span> Tanya Diam-diam
-        </button>
       </nav>
 
       <!-- Action Utilities (Class Switcher, Accessibility, QA Runner, Profile) -->
@@ -88,9 +99,6 @@
     </div>
   </header>
 
-    </div>
-  </header>
-
   <!-- =====================================================================
        MAIN VIEW CONTAINER (SPA)
        ===================================================================== -->
@@ -107,15 +115,15 @@
         <!-- Left Hero Copy -->
         <div class="lg:col-span-7 space-y-6 text-left">
           
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 border border-purple-200 text-purple-800 text-xs font-bold shadow-xs">
-            <span class="text-amber-500">✨</span> Media Belajar Spreadsheet Informatika SMP Fase D
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-900/70 border border-purple-600/60 text-amber-300 text-xs font-bold shadow-lg">
+            <span class="text-amber-400">✨</span> Media Belajar Spreadsheet Informatika SMP Fase D
           </div>
 
           <!-- Main Bold Headline (VerbalizeIt Style) -->
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12]">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12]">
             Bikin kamu jago <br />
             spreadsheet <br />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-indigo-600 to-orange-500">dengan mudah!</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-purple-300 to-orange-400">dengan mudah!</span>
           </h1>
 
           <p class="text-sm sm:text-base text-purple-200/90 max-w-xl leading-relaxed">
@@ -160,23 +168,19 @@
             </div>
           </div>
 
-          <!-- Feature badges -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
-            <div class="p-3 bg-[#150c2a]/85 backdrop-blur-md rounded-2xl border border-purple-800/60 text-xs shadow-lg hover:border-amber-400 hover:scale-105 transition-all">
-              <span class="font-bold block text-amber-300">🧪 Lab Rumus</span>
-              <span class="text-purple-300/70 text-[11px]">Umpan balik E1-E6</span>
+          <!-- Feature badges (3 Clean Highlights - Tanya Anonim Removed) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
+            <div class="p-4 bg-[#150c2a]/85 backdrop-blur-md rounded-2xl border border-purple-800/60 text-xs shadow-lg hover:border-amber-400 hover:scale-105 transition-all">
+              <span class="font-bold block text-amber-300 text-sm mb-1">🧪 Lab Rumus Interaktif</span>
+              <span class="text-purple-200/80 text-[11px] leading-relaxed">Umpan balik otomatis taksonomi kesalahan E1-E6</span>
             </div>
-            <div class="p-3 bg-[#150c2a]/85 backdrop-blur-md rounded-2xl border border-purple-800/60 text-xs shadow-lg hover:border-orange-400 hover:scale-105 transition-all">
-              <span class="font-bold block text-orange-400">💌 Tanya Anonim</span>
-              <span class="text-purple-300/70 text-[11px]">Bebas rasa malu</span>
+            <div class="p-4 bg-[#150c2a]/85 backdrop-blur-md rounded-2xl border border-purple-800/60 text-xs shadow-lg hover:border-emerald-400 hover:scale-105 transition-all">
+              <span class="font-bold block text-emerald-400 text-sm mb-1">🌱 Bank Sampah Adiwiyata</span>
+              <span class="text-purple-200/80 text-[11px] leading-relaxed">Studi kasus nyata data setoran SMPN 4 Surakarta</span>
             </div>
-            <div class="p-3 bg-[#150c2a]/85 backdrop-blur-md rounded-2xl border border-purple-800/60 text-xs shadow-lg hover:border-emerald-400 hover:scale-105 transition-all">
-              <span class="font-bold block text-emerald-400">🌱 Bank Sampah</span>
-              <span class="text-purple-300/70 text-[11px]">Kasus Adiwiyata</span>
-            </div>
-            <div class="p-3 bg-[#150c2a]/85 backdrop-blur-md rounded-2xl border border-purple-800/60 text-xs shadow-lg hover:border-amber-400 hover:scale-105 transition-all">
-              <span class="font-bold block text-amber-400">⚡ PWA Luring</span>
-              <span class="text-purple-300/70 text-[11px]">Bisa tanpa internet</span>
+            <div class="p-4 bg-[#150c2a]/85 backdrop-blur-md rounded-2xl border border-purple-800/60 text-xs shadow-lg hover:border-amber-400 hover:scale-105 transition-all">
+              <span class="font-bold block text-amber-400 text-sm mb-1">⚡ Progressive Web App</span>
+              <span class="text-purple-200/80 text-[11px] leading-relaxed">Berjalan mandiri secara luring tanpa internet</span>
             </div>
           </div>
 
@@ -528,39 +532,33 @@
         </div>
       </div>
 
-      <!-- Two Columns: Submissions Table & Questions Inbox -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- Table -->
-        <div class="lg:col-span-8 glass-card-purple rounded-3xl border border-purple-800/60 p-6 shadow-2xl">
-          <h4 class="text-base font-bold text-white mb-4">Tabel Pengiriman Siswa (Kode Absen)</h4>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left">
-              <thead>
-                <tr class="border-b border-purple-800/60 text-[11px] font-bold text-purple-300 uppercase bg-purple-950/60">
-                  <th class="py-2.5 px-3">Absen</th>
-                  <th class="py-2.5 px-3">Nama</th>
-                  <th class="py-2.5 px-3">Modul</th>
-                  <th class="py-2.5 px-3">Skor</th>
-                  <th class="py-2.5 px-3">Error Dominan</th>
-                  <th class="py-2.5 px-3">Keyakinan</th>
-                  <th class="py-2.5 px-3">Waktu</th>
-                </tr>
-              </thead>
-              <tbody id="teacher-submissions-tbody"></tbody>
-            </table>
+      <!-- Submissions Table (Full Width Glassmorphic Card) -->
+      <div class="glass-card-purple rounded-3xl border border-purple-800/60 p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-purple-900/40">
+          <div>
+            <h4 class="text-base sm:text-lg font-black text-white">Tabel Pengiriman Siswa (Kode Absen)</h4>
+            <p class="text-xs text-purple-300/80 mt-0.5">Pantau ketuntasan, dominasi galat rumus E1-E6, dan skor evaluasi siswa</p>
           </div>
+          <span class="text-xs text-amber-300 font-bold bg-purple-950/80 px-3 py-1 rounded-full border border-purple-700/60">
+            📊 Rekap Real-time
+          </span>
         </div>
-
-        <!-- Anonymous Questions Inbox -->
-        <div class="lg:col-span-4 glass-card-purple rounded-3xl border border-purple-800/60 p-6 shadow-2xl">
-          <h4 class="text-base font-bold text-white mb-2 flex items-center gap-1.5">
-            <span>💌</span> Kotak Tanya Diam-diam
-          </h4>
-          <p class="text-xs text-purple-200/80 mb-4">Pertanyaan tanpa nama dari siswa untuk bahan simpulan guru:</p>
-          <div id="teacher-questions-list" class="space-y-2 max-h-96 overflow-y-auto"></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead>
+              <tr class="border-b border-purple-800/60 text-[11px] font-bold text-purple-300 uppercase bg-purple-950/60">
+                <th class="py-3 px-3">Absen</th>
+                <th class="py-3 px-3">Nama</th>
+                <th class="py-3 px-3">Modul</th>
+                <th class="py-3 px-3">Skor</th>
+                <th class="py-3 px-3">Error Dominan</th>
+                <th class="py-3 px-3">Keyakinan</th>
+                <th class="py-3 px-3">Waktu</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-submissions-tbody"></tbody>
+          </table>
         </div>
-
       </div>
     </section>
 
@@ -584,7 +582,6 @@
       </div>
       <div class="flex items-center gap-4">
         <button onclick="RuangRumusUI.openCheatSheetModal()" class="hover:text-amber-400 transition-colors">Kartu Pengingat</button>
-        <button onclick="RuangRumusUI.openSecretQuestionModal()" class="hover:text-amber-400 transition-colors">Tanya Diam-diam</button>
         <button onclick="RuangRumusQA.openQAModal()" class="text-amber-400 font-bold hover:underline">QA Test Center</button>
       </div>
     </div>
@@ -688,34 +685,6 @@
         <div class="flex gap-2">
           <input type="text" id="join-class-input" placeholder="Misal: 9B-KOMP" class="flex-1 px-3.5 py-2 text-xs bg-purple-950/70 border border-purple-800/60 rounded-xl uppercase font-mono text-white outline-none focus:border-amber-400" />
           <button onclick="RuangRumusUI.joinClassByCode()" class="btn-pill-yellow px-4 py-2 text-xs font-bold">Gabung</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Kotak Tanya Diam-diam (Anonymous Question Box) -->
-  <div id="modal-secret-question" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 hidden">
-    <div class="bg-[#150c2a] rounded-3xl max-w-md w-full p-6 shadow-2xl border border-purple-800/60 text-slate-100">
-      <div class="flex items-center justify-between mb-3 pb-3 border-b border-purple-900/50">
-        <div class="flex items-center gap-2">
-          <span class="w-8 h-8 rounded-xl bg-orange-500/20 text-orange-400 border border-orange-500/40 flex items-center justify-center text-lg">💌</span>
-          <h3 class="text-base font-bold text-white">Kotak Tanya Diam-diam</h3>
-        </div>
-        <button onclick="RuangRumusUI.closeSecretQuestionModal()" class="text-purple-400 hover:text-white text-lg">✕</button>
-      </div>
-
-      <p class="text-xs text-purple-200/80 mb-4 leading-relaxed">
-        Punya bagian rumus yang belum kamu pahami tapi malu bertanya di depan kelas? Tuliskan di sini. Pertanyaanmu akan terkirim ke dashboard guru <strong>tanpa nama dan nomor absen</strong>.
-      </p>
-
-      <div class="space-y-3">
-        <textarea id="secret-question-input" rows="4" placeholder="Pak, saya masih bingung cara membedakan titik koma dan titik dua pada rumus..." class="w-full p-3.5 text-xs bg-purple-950/70 border border-purple-800/60 rounded-2xl outline-none focus:border-amber-400 text-white placeholder-purple-400/50"></textarea>
-        
-        <div class="flex items-center justify-between pt-2">
-          <span class="text-[11px] text-amber-400 font-semibold">🔒 100% Anonim & Privat</span>
-          <button onclick="RuangRumusUI.sendSecretQuestion()" class="btn-pill-yellow px-5 py-2 text-xs font-bold shadow-md">
-            Kirim Pertanyaan
-          </button>
         </div>
       </div>
     </div>
@@ -849,13 +818,13 @@
   </div>
 
   <!-- =====================================================================
-       SCRIPTS
+       SCRIPTS (Cache-Busted v3.0.0)
        ===================================================================== -->
-  <script src="js/engine.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/state.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/qa-suite.js"></script>
+  <script src="js/engine.js?v=3.0.0"></script>
+  <script src="js/data.js?v=3.0.0"></script>
+  <script src="js/state.js?v=3.0.0"></script>
+  <script src="js/ui.js?v=3.0.0"></script>
+  <script src="js/qa-suite.js?v=3.0.0"></script>
 
   <script>
     // Initialize App

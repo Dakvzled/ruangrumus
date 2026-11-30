@@ -710,11 +710,11 @@ const RuangRumusData = {
       description: 'Menjawab 3 soal berturut-turut dengan benar pada percobaan pertama.'
     },
     {
-      id: 'penanya-santun',
-      name: 'Penanya Santun',
-      icon: '💌',
-      color: 'from-emerald-400 to-teal-600',
-      description: 'Mengirimkan minimal satu pertanyaan reflektif melalui Kotak Tanya Diam-diam.'
+      id: 'peneliti-rumus',
+      name: 'Peneliti Rumus',
+      icon: '🔍',
+      color: 'from-amber-400 to-orange-500',
+      description: 'Membuka dan mempelajari sintaks pada Kartu Pengingat Rumus.'
     },
     {
       id: 'tuntas-1',
@@ -840,14 +840,14 @@ const RuangRumusData = {
       claimed: false
     },
     {
-      id: 'q-secret-question',
-      title: 'Kirim Pertanyaan Diam-diam',
-      category: 'Kolaborasi',
-      description: 'Kirimkan minimal satu pertanyaan atau uneg-uneg secara anonim lewat fitur Tanya Diam-diam.',
+      id: 'q-cheat-sheet',
+      title: 'Pelajari Kartu Pengingat',
+      category: 'Eksplorasi',
+      description: 'Buka dan telaah Kartu Pengingat Rumus untuk mempertajam sintaks spreadsheet.',
       xp: 80,
       target: 1,
       current: 0,
-      badgeReward: 'penanya-santun',
+      badgeReward: 'peneliti-rumus',
       isCompleted: false,
       claimed: false
     },

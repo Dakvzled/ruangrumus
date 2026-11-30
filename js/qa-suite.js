@@ -235,12 +235,12 @@ const RuangRumusQA = (() => {
     assert(subNormal.score === 75, 'TC-SCR-02: Proporsi skor 60% praktik Ubah + 40% Tiket Keluar tepat');
 
     // ==========================================
-    // 6. QA TEST GROUP: ANONYMOUS QUESTIONS & OFFLINE QUEUE
+    // 6. QA TEST GROUP: OFFLINE QUEUE & SYNC
     // ==========================================
-    logMessage('--- [TEST GROUP 6] Tanya Anonim & Antrean Sinkronisasi Luring ---');
+    logMessage('--- [TEST GROUP 6] Antrean Sinkronisasi Luring & PWA Cache ---');
 
-    const sendQ = RuangRumusState.sendAnonymousQuestion('Bagaimana rumus menghitung data selongsong kaleng?');
-    assert(sendQ.success && sendQ.item.classCode !== undefined, 'TC-OFF-01: Pengiriman pertanyaan anonim tersimpan di antrean');
+    const sendQ = RuangRumusState.sendAnonymousQuestion('Catatan sinkronisasi data luring');
+    assert(sendQ.success && sendQ.item.classCode !== undefined, 'TC-OFF-01: Penyimpanan antrean lokal luring');
 
     // Offline queue check
     const syncRes = RuangRumusState.syncOfflineQueue();

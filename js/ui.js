@@ -982,16 +982,11 @@ const RuangRumusUI = (() => {
             <button onclick="window.print()" class="px-4 py-2.5 text-xs font-bold rounded-xl border border-purple-700/60 bg-purple-900/40 text-purple-200 hover:text-white transition flex items-center gap-1.5">
               🖨️ Cetak / Simpan PDF
             </button>
-            <button onclick="RuangRumusUI.openSecretQuestionModal()" class="px-4 py-2.5 text-xs font-bold rounded-xl border border-purple-700/60 bg-purple-900/40 text-purple-200 hover:text-white transition flex items-center gap-1.5">
-              💌 Tanya Diam-diam ke Guru
-            </button>
           </div>
           <button onclick="RuangRumusUI.switchView('view-peta-misi')" class="btn-pill-yellow px-6 py-2.5 text-xs font-extrabold shadow-lg">
             Kembali ke Peta Misi →
           </button>
         </div>
-      </div>
-    `;
       </div>
     `;
   }
@@ -1071,9 +1066,9 @@ const RuangRumusUI = (() => {
     const user = RuangRumusState.getCurrentUser();
     const classFilter = RuangRumusState.getCurrentClassCode();
     const submissions = RuangRumusState.getSubmissions(classFilter);
-    const questions = RuangRumusState.getQuestions(classFilter);
 
-    document.getElementById('teacher-active-class-title').textContent = `Dashboard Kelas ${classFilter}`;
+    const titleEl = document.getElementById('teacher-active-class-title');
+    if (titleEl) titleEl.textContent = `Dashboard Kelas ${classFilter}`;
 
     // KPI stats
     const totalSubs = submissions.length;
@@ -1081,11 +1076,14 @@ const RuangRumusUI = (() => {
     const passRate = totalSubs > 0 ? Math.round((passedCount / totalSubs) * 100) : 0;
     const avgScore = totalSubs > 0 ? Math.round(submissions.reduce((a, b) => a + b.score, 0) / totalSubs) : 0;
 
-    document.getElementById('kpi-total-subs').textContent = totalSubs;
-    document.getElementById('kpi-pass-rate').textContent = `${passRate}%`;
-    document.getElementById('kpi-avg-score').textContent = avgScore;
+    const totalSubsEl = document.getElementById('kpi-total-subs');
+    if (totalSubsEl) totalSubsEl.textContent = totalSubs;
+    const passRateEl = document.getElementById('kpi-pass-rate');
+    if (passRateEl) passRateEl.textContent = `${passRate}%`;
+    const avgScoreEl = document.getElementById('kpi-avg-score');
+    if (avgScoreEl) avgScoreEl.textContent = avgScore;
 
-    // Submissions table
+    // Submissions table (Full Width)
     const tbody = document.getElementById('teacher-submissions-tbody');
     if (tbody) {
       if (submissions.length === 0) {
@@ -1104,38 +1102,10 @@ const RuangRumusUI = (() => {
         `).join('');
       }
     }
-
-    // Questions list
-    const qListEl = document.getElementById('teacher-questions-list');
-    if (qListEl) {
-      if (questions.length === 0) {
-        qListEl.innerHTML = `<p class="text-xs text-purple-300/70 italic py-4 text-center">Belum ada pertanyaan siswa yang masuk.</p>`;
-      } else {
-        qListEl.innerHTML = questions.map(q => `
-          <div class="p-4 rounded-2xl border border-purple-800/60 bg-[#120924] mb-3 text-xs shadow-md">
-            <div class="flex items-center justify-between text-purple-400 mb-1.5 text-[11px]">
-              <span class="font-semibold">Anonim (Siswa ${q.classCode})</span>
-              <span>${new Date(q.timestamp).toLocaleDateString()}</span>
-            </div>
-            <p class="font-semibold text-white mb-2.5 leading-relaxed">"${q.question}"</p>
-            ${q.answered
-              ? `<div class="p-3 rounded-xl bg-purple-950/80 text-emerald-300 border border-emerald-500/40 leading-relaxed"><span class="font-bold text-amber-300 block mb-0.5">Jawaban Guru:</span> ${q.answer}</div>`
-              : `<div class="flex gap-2">
-                  <input type="text" id="ans-input-${q.id}" placeholder="Ketik jawaban penjelasan..." class="flex-1 px-3 py-1.5 text-xs bg-[#0c071e] border border-purple-700/60 rounded-xl outline-none focus:border-amber-400 text-white placeholder-purple-400/50" />
-                  <button onclick="RuangRumusUI.submitTeacherAnswer('${q.id}')" class="btn-pill-yellow px-4 py-1.5 text-xs font-bold shadow-md">Kirim</button>
-                </div>`
-            }
-          </div>
-        `).join('');
-      }
-    }
   }
 
   function submitTeacherAnswer(qId) {
-    const input = document.getElementById(`ans-input-${qId}`);
-    if (!input || !input.value.trim()) return;
-    RuangRumusState.answerQuestion(qId, input.value.trim());
-    renderTeacherDashboard();
+    // Stub preserved for backwards compatibility
   }
 
   function exportSubmissionsCSV() {
@@ -1299,30 +1269,19 @@ const RuangRumusUI = (() => {
     }
   }
 
-  function openSecretQuestionModal() {
-    const modal = document.getElementById('modal-secret-question');
-    if (modal) modal.classList.remove('hidden');
-  }
-
-  function closeSecretQuestionModal() {
-    const modal = document.getElementById('modal-secret-question');
-    if (modal) modal.classList.add('hidden');
-  }
-
-  function sendSecretQuestion() {
-    const input = document.getElementById('secret-question-input');
-    if (!input || !input.value.trim()) return;
-    const res = RuangRumusState.sendAnonymousQuestion(input.value.trim());
-    if (res.success) {
-      input.value = '';
-      closeSecretQuestionModal();
-      alert('Pertanyaanmu telah dikirim secara anonim kepada guru. Terima kasih sudah berani bertanya!');
-    }
-  }
+  function openSecretQuestionModal() {}
+  function closeSecretQuestionModal() {}
+  function sendSecretQuestion() {}
 
   function openCheatSheetModal() {
     const modal = document.getElementById('modal-cheat-sheet');
     if (modal) {
+      modal.classList.remove('hidden');
+      renderCheatSheetContent();
+      RuangRumusState.earnBadge('peneliti-rumus');
+      RuangRumusState.progressQuest('q-cheat-sheet', 1);
+    }
+  }
       modal.classList.remove('hidden');
       const listEl = document.getElementById('cheat-sheet-list');
       if (listEl) {

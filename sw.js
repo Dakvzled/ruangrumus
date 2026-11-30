@@ -1,28 +1,29 @@
 /**
  * RuangRumus Service Worker
- * Mengaktifkan kemampuan PWA Luring (Offline First)
+ * PWA Luring (Network First dengan Offline Fallback)
  * Sesuai Proposal Pengembangan Media Pembelajaran (Mara dkk., 2026; MDN Web Docs)
  */
 
-const CACHE_NAME = 'ruangrumus-v1';
+const CACHE_NAME = 'ruangrumus-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './css/styles.css',
-  './js/engine.js',
-  './js/data.js',
-  './js/state.js',
-  './js/ui.js',
-  './js/qa-suite.js',
+  './css/styles.css?v=3.0.0',
+  './js/engine.js?v=3.0.0',
+  './js/data.js?v=3.0.0',
+  './js/state.js?v=3.0.0',
+  './js/ui.js?v=3.0.0',
+  './js/qa-suite.js?v=3.0.0',
   './manifest.json'
 ];
 
 self.addEventListener('install', event => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
-      console.log('[RuangRumus SW] Mengarsipkan berkas inti ke cache...');
-      return cache.addAll(ASSETS_TO_CACHE);
-    }).then(() => self.skipWaiting())
+      console.log('[RuangRumus SW] Mengarsipkan berkas inti ke cache v3...');
+      return cache.addAll(ASSETS_TO_CACHE).catch(err => console.warn('Cache addAll warning:', err));
+    })
   );
 });
 
@@ -41,27 +42,33 @@ self.addEventListener('activate', event => {
   );
 });
 
+// Network-First strategy with Cache Fallback for instant updates
 self.addEventListener('fetch', event => {
+  // Hanya proses GET requests
+  if (event.request.method !== 'GET') return;
+
   event.respondWith(
-    caches.match(event.request).then(cachedResponse => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-      return fetch(event.request).then(networkResponse => {
-        // Cache external assets like fonts and tailwind if successful
-        if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+    fetch(event.request)
+      .then(networkResponse => {
+        // Jika berhasil dari jaringan, simpan salinan terbaru ke cache
+        if (networkResponse && networkResponse.status === 200) {
           const responseToCache = networkResponse.clone();
           caches.open(CACHE_NAME).then(cache => {
             cache.put(event.request, responseToCache);
           });
         }
         return networkResponse;
-      }).catch(() => {
-        // Fallback jika luring dan request HTML
-        if (event.request.headers.get('accept')?.includes('text/html')) {
-          return caches.match('./index.html');
-        }
-      });
-    })
+      })
+      .catch(() => {
+        // Jika offline, ambil dari cache
+        return caches.match(event.request).then(cachedResponse => {
+          if (cachedResponse) {
+            return cachedResponse;
+          }
+          if (event.request.headers.get('accept')?.includes('text/html')) {
+            return caches.match('./index.html');
+          }
+        });
+      })
   );
 });
