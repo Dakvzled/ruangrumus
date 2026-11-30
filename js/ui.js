@@ -111,12 +111,12 @@ const RuangRumusUI = (() => {
       if (user) {
         userStatusEl.innerHTML = `
           <div class="flex items-center gap-2 cursor-pointer" onclick="RuangRumusUI.openProfileModal()">
-            <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm border border-indigo-200">
+            <span class="w-8 h-8 rounded-full bg-purple-900/80 text-amber-300 font-bold flex items-center justify-center text-sm border border-purple-600/50">
               ${(user.nickname || user.username || 'S')[0].toUpperCase()}
             </span>
             <div class="hidden sm:block text-left text-xs">
-              <p class="font-semibold text-slate-800 leading-tight">${user.nickname || user.username}</p>
-              <p class="text-slate-500">${user.role === 'guru' ? 'Guru Pendamping' : `Absen ${user.absen || '01'}`}</p>
+              <p class="font-semibold text-white leading-tight">${user.nickname || user.username}</p>
+              <p class="text-purple-300/80">${user.role === 'guru' ? 'Guru Pendamping' : `Absen ${user.absen || '01'}`}</p>
             </div>
           </div>
         `;
@@ -132,10 +132,10 @@ const RuangRumusUI = (() => {
     if (classBadgeEl) {
       const activeClass = RuangRumusState.getCurrentClassCode();
       classBadgeEl.innerHTML = `
-        <button onclick="RuangRumusUI.openClassModal()" class="px-2.5 py-1 text-xs font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 flex items-center gap-1.5 transition">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <button onclick="RuangRumusUI.openClassModal()" class="px-3 py-1.5 text-xs font-medium rounded-full bg-purple-900/60 text-purple-200 border border-purple-700/60 hover:border-amber-400 hover:text-white flex items-center gap-1.5 transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>Kelas ${activeClass}</span>
-          <svg class="w-3 h-3 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          <svg class="w-3 h-3 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
         </button>
       `;
     }
@@ -208,50 +208,50 @@ const RuangRumusUI = (() => {
       const mod2Done = submissions.some(s => s.module === 'M2');
       const isLocked = isBonus && !(mod1Done && mod2Done);
 
-      let statusBadge = `<span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-600">Belum Mulai</span>`;
+      let statusBadge = `<span class="px-3 py-1 text-xs font-bold rounded-full bg-purple-900/60 text-purple-200 border border-purple-700/50">Belum Mulai</span>`;
       if (isLocked) {
-        statusBadge = `<span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-200 text-slate-500">🔒 Terkunci (Selesaikan Modul 1 & 2)</span>`;
+        statusBadge = `<span class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-950/80 text-purple-400 border border-purple-800/60">🔒 Terkunci (Selesaikan Modul 1 & 2)</span>`;
       } else if (isCompleted) {
-        statusBadge = `<span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-700">✓ Tuntas</span>`;
+        statusBadge = `<span class="px-3 py-1 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✓ Tuntas</span>`;
       }
 
       return `
-        <div class="group bg-white rounded-2xl border ${isBonus ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200'} p-6 shadow-sm hover:shadow-xl hover:border-purple-300 transition-all duration-300 transform hover:-translate-y-1.5 hover:scale-[1.02]">
+        <div class="group glass-card-purple rounded-3xl border ${isBonus ? 'border-amber-400/80 bg-gradient-to-br from-[#190e38] via-[#221045] to-[#2a1352]' : 'border-purple-800/60 bg-[#150c2a]/90'} p-6 sm:p-7 shadow-2xl hover:border-amber-400 hover:scale-[1.02] transition-all duration-300 text-white">
           <div class="flex items-start justify-between gap-4 mb-3">
             <div>
-              <span class="text-xs font-bold tracking-wider uppercase ${isBonus ? 'text-amber-600' : 'text-purple-600'} flex items-center gap-1.5">
+              <span class="text-xs font-bold tracking-wider uppercase ${isBonus ? 'text-amber-300' : 'text-amber-400'} flex items-center gap-1.5">
                 <span>${isBonus ? '🌟' : '📘'}</span>
                 <span>${isBonus ? 'Proyek Cipta Adiwiyata' : `Modul ${mod.num}`}</span>
               </span>
-              <h3 class="text-xl font-bold text-slate-900 mt-1 group-hover:text-purple-700 transition-colors">${mod.title}</h3>
-              <p class="text-xs font-medium text-slate-500 mt-1">${mod.target}</p>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1 group-hover:text-amber-300 transition-colors">${mod.title}</h3>
+              <p class="text-xs font-medium text-purple-200/80 mt-1">${mod.target}</p>
             </div>
             ${statusBadge}
           </div>
 
-          <p class="text-xs text-slate-600 mb-4 line-clamp-2 leading-relaxed">${mod.spark.story}</p>
+          <p class="text-xs text-purple-200/90 mb-4 line-clamp-2 leading-relaxed">${mod.spark.story}</p>
 
           <!-- Hover Revealed Competency Badges -->
           <div class="flex flex-wrap gap-1.5 mb-4 opacity-90 group-hover:opacity-100 transition-opacity">
-            <span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-purple-50 text-purple-700 border border-purple-200">
+            <span class="px-2.5 py-1 text-[10px] font-bold rounded-lg bg-purple-950/80 text-purple-200 border border-purple-800/60">
               ⚡ Alur: Amati-Tiru-Ubah
             </span>
-            <span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-amber-50 text-amber-700 border border-amber-200">
+            <span class="px-2.5 py-1 text-[10px] font-bold rounded-lg bg-amber-950/80 text-amber-300 border border-amber-600/50">
               🎫 Tiket Keluar
             </span>
-            <span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span class="px-2.5 py-1 text-[10px] font-bold rounded-lg bg-orange-950/80 text-orange-300 border border-orange-600/50">
               ✓ Umpan Balik E1-E6
             </span>
           </div>
 
-          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-            <span class="text-xs text-slate-500 flex items-center gap-1 font-medium">
+          <div class="flex items-center justify-between pt-4 border-t border-purple-900/50">
+            <span class="text-xs text-purple-300/80 flex items-center gap-1 font-medium">
               ⏱️ ${mod.duration}
             </span>
             <button
               ${isLocked ? 'disabled' : ''}
               onclick="RuangRumusUI.startModule('${mod.id}')"
-              class="px-5 py-2.5 text-xs font-bold rounded-xl ${isLocked ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-purple-600 text-white hover:bg-purple-700 group-hover:bg-amber-400 group-hover:text-slate-900'} transition-all duration-200 shadow-sm flex items-center gap-1.5 transform hover:scale-105 active:scale-95">
+              class="px-5 py-2.5 text-xs font-extrabold rounded-full ${isLocked ? 'bg-purple-950 text-purple-500 cursor-not-allowed border border-purple-900' : 'btn-pill-yellow'} transition-all duration-200 shadow-lg flex items-center gap-1.5 transform hover:scale-105 active:scale-95">
               <span>${isCompleted ? 'Ulangi Modul' : 'Mulai Belajar'}</span>
               <span>→</span>
             </button>
@@ -301,9 +301,9 @@ const RuangRumusUI = (() => {
       const tabEl = document.getElementById(`seg-tab-${seg}`);
       if (tabEl) {
         if (seg === activeSegment) {
-          tabEl.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm';
+          tabEl.className = 'px-3.5 py-1.5 text-xs font-bold rounded-xl bg-amber-400 text-slate-950 shadow-md';
         } else {
-          tabEl.className = 'px-3 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:bg-slate-100';
+          tabEl.className = 'px-3.5 py-1.5 text-xs font-semibold rounded-xl text-purple-300 hover:text-white hover:bg-purple-900/50 transition-all';
         }
       }
     });
@@ -336,29 +336,30 @@ const RuangRumusUI = (() => {
   // 1. PEMANTIK (2 Menit)
   function renderSparkSegment(mod, container) {
     container.innerHTML = `
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 font-bold flex items-center justify-center text-xl">💡</span>
+      <div class="glass-card-purple rounded-3xl border border-purple-800/60 p-6 md:p-8 shadow-2xl text-white">
+        <div class="flex items-center gap-3.5 mb-4">
+          <span class="w-12 h-12 rounded-2xl bg-orange-500/20 text-orange-400 border border-orange-500/40 flex items-center justify-center text-2xl shadow-sm">💡</span>
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Langkah 1 • Pemantik Masalah Nyata (2 Menit)</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900">${mod.spark.title}</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Langkah 1 • Pemantik Masalah Nyata (2 Menit)</span>
+            <h2 class="text-xl md:text-2xl font-black text-white">${mod.spark.title}</h2>
           </div>
         </div>
 
-        <div class="bg-gradient-to-r from-orange-50 to-amber-50 rounded-xl border border-orange-200 p-5 mb-6 text-slate-800 text-sm md:text-base leading-relaxed">
+        <div class="bg-gradient-to-r from-amber-950/70 via-purple-950/70 to-orange-950/70 rounded-2xl border border-amber-500/40 p-5 sm:p-6 mb-6 text-purple-100 text-sm md:text-base leading-relaxed shadow-inner">
           <p class="mb-3">${mod.spark.story}</p>
-          <div class="flex items-center gap-2 font-medium text-orange-800 text-xs md:text-sm">
+          <div class="flex items-center gap-2 font-semibold text-amber-300 text-xs md:text-sm">
             <span>🌱</span>
             <em>"${mod.spark.quote}"</em>
           </div>
         </div>
 
-        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-          <button onclick="RuangRumusUI.switchView('view-peta-misi')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">
+        <div class="flex items-center justify-between pt-4 border-t border-purple-900/50">
+          <button onclick="RuangRumusUI.switchView('view-peta-misi')" class="px-4 py-2 text-xs font-bold text-purple-300 hover:text-white rounded-xl transition">
             ← Kembali ke Peta Misi
           </button>
-          <button onclick="RuangRumusUI.setModuleSegment('observe')" class="px-6 py-2.5 text-sm font-bold bg-indigo-600 text-white rounded-xl shadow-md hover:bg-indigo-700 transition flex items-center gap-2">
-            Lanjut ke Amati (Contoh Terselesaikan) →
+          <button onclick="RuangRumusUI.setModuleSegment('observe')" class="btn-pill-yellow px-6 py-3 text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-2">
+            <span>Lanjut ke Amati (Contoh Terselesaikan)</span>
+            <span>→</span>
           </button>
         </div>
       </div>
@@ -369,42 +370,43 @@ const RuangRumusUI = (() => {
   function renderObserveSegment(mod, container) {
     const obs = mod.observe;
     container.innerHTML = `
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 font-bold flex items-center justify-center text-xl">🔍</span>
+      <div class="glass-card-purple rounded-3xl border border-purple-800/60 p-6 md:p-8 shadow-2xl text-white">
+        <div class="flex items-center gap-3.5 mb-4">
+          <span class="w-12 h-12 rounded-2xl bg-purple-600/30 text-amber-300 border border-purple-500/50 flex items-center justify-center text-2xl shadow-sm">🔍</span>
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Langkah 2 • Amati (4 Menit)</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900">${obs.title}</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Langkah 2 • Amati (4 Menit)</span>
+            <h2 class="text-xl md:text-2xl font-black text-white">${obs.title}</h2>
           </div>
         </div>
 
-        <p class="text-sm text-slate-600 mb-5">${obs.summary}</p>
+        <p class="text-sm text-purple-200/90 mb-5 leading-relaxed">${obs.summary}</p>
 
         ${obs.formulaExamined ? `
-          <div class="bg-slate-900 text-white rounded-xl p-5 mb-6">
-            <span class="text-xs text-slate-400 block mb-2 uppercase tracking-wider font-mono">Bedah Rumus Interaktif:</span>
-            <div class="text-xl md:text-2xl font-mono tracking-wide p-3 bg-slate-800 rounded-lg border border-slate-700 mb-4 overflow-x-auto flex items-center gap-1">
+          <div class="bg-[#0e071c] rounded-2xl p-5 mb-6 border border-purple-800/60 shadow-inner">
+            <span class="text-xs text-amber-400 block mb-2 uppercase tracking-wider font-mono font-bold">Bedah Rumus Interaktif:</span>
+            <div class="text-xl md:text-2xl font-mono tracking-wide p-3.5 bg-[#160d2e] rounded-xl border border-purple-700/60 mb-3 overflow-x-auto flex items-center gap-1 text-white">
               ${renderColoredFormulaTokens(obs.formulaExamined)}
             </div>
-            <p class="text-xs text-slate-300">Arahkan kursor atau ketuk komponen rumus di bawah untuk memahami fungsinya:</p>
+            <p class="text-xs text-purple-300/80">Arahkan kursor atau ketuk komponen rumus di bawah untuk memahami fungsinya:</p>
           </div>
         ` : ''}
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-6">
           ${obs.anatomy.map(a => `
-            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex items-start gap-3">
-              <span class="px-2.5 py-1 text-xs font-mono font-bold rounded bg-indigo-600 text-white shrink-0">${a.token}</span>
-              <p class="text-xs text-slate-700">${a.desc}</p>
+            <div class="p-4 rounded-2xl border border-purple-800/60 bg-purple-950/60 hover:border-amber-400 hover:scale-[1.02] transition-all flex items-start gap-3 shadow-md">
+              <span class="px-2.5 py-1 text-xs font-mono font-black rounded-lg bg-amber-400 text-slate-950 shrink-0">${a.token}</span>
+              <p class="text-xs text-purple-200/90 leading-relaxed">${a.desc}</p>
             </div>
           `).join('')}
         </div>
 
-        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-          <button onclick="RuangRumusUI.setModuleSegment('spark')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">
+        <div class="flex items-center justify-between pt-4 border-t border-purple-900/50">
+          <button onclick="RuangRumusUI.setModuleSegment('spark')" class="px-4 py-2 text-xs font-bold text-purple-300 hover:text-white rounded-xl transition">
             ← Kembali ke Pemantik
           </button>
-          <button onclick="RuangRumusUI.setModuleSegment('imitate')" class="px-6 py-2.5 text-sm font-bold bg-indigo-600 text-white rounded-xl shadow-md hover:bg-indigo-700 transition flex items-center gap-2">
-            Coba Sendiri di Lab Rumus (Tiru) →
+          <button onclick="RuangRumusUI.setModuleSegment('imitate')" class="btn-pill-yellow px-6 py-3 text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-2">
+            <span>Coba Sendiri di Lab Rumus (Tiru)</span>
+            <span>→</span>
           </button>
         </div>
       </div>
@@ -436,17 +438,17 @@ const RuangRumusUI = (() => {
     }
 
     container.innerHTML = `
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 md:p-7 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+      <div class="glass-card-purple rounded-3xl border border-purple-800/60 p-5 md:p-7 shadow-2xl text-white">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-purple-800/50">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">
               Langkah 3 • Lab Rumus (Tiru) • Soal ${currentQuestionIndex + 1} dari ${mod.imitate.questions.length}
             </span>
-            <h2 class="text-lg md:text-xl font-bold text-slate-900">${q.prompt}</h2>
+            <h2 class="text-lg md:text-xl font-black text-white mt-0.5">${q.prompt}</h2>
           </div>
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 text-xs rounded-full bg-slate-100 text-slate-600 font-medium">Percobaan: ${currentAttempts}x</span>
-            <button onclick="RuangRumusUI.openCheatSheetModal()" class="px-2.5 py-1 text-xs rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 flex items-center gap-1 font-medium">
+            <span class="px-3 py-1 text-xs rounded-full bg-purple-900/70 border border-purple-700/50 text-purple-200 font-semibold">Percobaan: ${currentAttempts}x</span>
+            <button onclick="RuangRumusUI.openCheatSheetModal()" class="px-3 py-1.5 text-xs rounded-full border border-purple-700/60 bg-purple-900/40 text-purple-200 hover:text-white transition flex items-center gap-1 font-semibold">
               📖 Pengingat Rumus
             </button>
           </div>
@@ -455,32 +457,32 @@ const RuangRumusUI = (() => {
         <!-- Simulator Spreadsheet Grid -->
         <div class="mb-5">
           ${mod.id === 'modul-4' ? `
-            <div class="mb-4 p-4 rounded-xl border border-indigo-200 bg-indigo-50/40">
+            <div class="mb-4 p-5 rounded-2xl border border-purple-700/60 bg-[#160d33] text-purple-200 shadow-md">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-indigo-900 flex items-center gap-1.5">
+                <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
                   <span>🔬</span> Uji Coba: Bahaya Sort 1 Kolom vs Sort Sinkron (Cek Sinkron)
                 </span>
-                <span class="text-[10px] text-indigo-600 font-medium">Proposal Subbab 2.2 & 4.6</span>
+                <span class="text-[10px] text-purple-300 font-medium">Proposal Subbab 2.2 & 4.6</span>
               </div>
-              <p class="text-xs text-slate-600 mb-3">Lihat apa yang terjadi ketika seseorang mengurutkan hanya kolom angka vs mengurutkan seluruh tabel:</p>
+              <p class="text-xs text-purple-200/90 mb-3">Lihat apa yang terjadi ketika seseorang mengurutkan hanya kolom angka vs mengurutkan seluruh tabel:</p>
               <div class="flex flex-wrap gap-2 mb-3">
-                <button type="button" onclick="RuangRumusUI.testSingleColSort()" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-red-100 text-red-800 border border-red-300 hover:bg-red-200 transition">
+                <button type="button" onclick="RuangRumusUI.testSingleColSort()" class="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-red-900/60 text-red-200 border border-red-500/50 hover:bg-red-800/70 transition">
                   ⚠️ Simulasi: Sort 1 Kolom Saja (Data Tertukar!)
                 </button>
-                <button type="button" onclick="RuangRumusUI.testFullRangeSort()" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200 transition">
+                <button type="button" onclick="RuangRumusUI.testFullRangeSort()" class="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-emerald-900/60 text-emerald-200 border border-emerald-500/50 hover:bg-emerald-800/70 transition">
                   ✓ Simulasi: Sort Rentang Penuh (Sinkron Aman)
                 </button>
-                <button type="button" onclick="RuangRumusUI.resetSortDemo()" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 transition">
+                <button type="button" onclick="RuangRumusUI.resetSortDemo()" class="px-3 py-1.5 text-xs font-medium rounded-xl border border-purple-700/60 bg-purple-900/40 text-purple-300 hover:text-white transition">
                   🔄 Reset Tabel
                 </button>
               </div>
-              <div id="sync-demo-explanation" class="text-xs p-2.5 rounded-lg bg-white border border-indigo-100 text-slate-700 leading-relaxed">
+              <div id="sync-demo-explanation" class="text-xs p-3 rounded-xl bg-[#0e071c] border border-purple-800/60 text-purple-100 leading-relaxed">
                 👉 Klik tombol merah untuk melihat bahaya data terlepas, atau tombol hijau untuk melihat cara yang benar.
               </div>
             </div>
           ` : ''}
 
-          <p class="text-xs font-medium text-slate-500 mb-2">Tabel Data Bank Sampah Adiwiyata (Klik sel untuk memasukkan alamatnya ke rumus):</p>
+          <p class="text-xs font-semibold text-purple-200/80 mb-2">Tabel Data Bank Sampah Adiwiyata (Klik sel untuk memasukkan alamatnya ke rumus):</p>
           <div id="imitate-grid-wrapper" class="sheet-container">
             ${renderSpreadsheetGridHTML(mod.imitate.tableData, q.targetCell)}
           </div>
@@ -488,7 +490,7 @@ const RuangRumusUI = (() => {
 
         <!-- Formula Bar Input -->
         <div class="mb-4">
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Bilah Rumus (Ketikkan rumusmu di sini):</label>
+          <label class="block text-xs font-semibold text-purple-200 mb-1.5">Bilah Rumus (Ketikkan rumusmu di sini):</label>
           <div class="formula-bar-container">
             <span class="formula-symbol">fx</span>
             <input
@@ -505,27 +507,27 @@ const RuangRumusUI = (() => {
         </div>
 
         <!-- Umpan Balik Per Jenis Kesalahan (E1 - E6) Card -->
-        <div id="formula-feedback-card" class="hidden mb-4 p-4 rounded-xl border text-sm transition-all"></div>
+        <div id="formula-feedback-card" class="hidden mb-4 p-4 rounded-2xl border text-sm transition-all shadow-lg"></div>
 
         <!-- Petunjuk 3 Tingkat / Worked Solution -->
-        <div id="formula-hint-box" class="${currentHintLevel > 0 ? '' : 'hidden'} mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-          <span class="font-bold flex items-center gap-1 mb-1">💡 Bantuan Petunjuk Bertahap:</span>
-          <p id="formula-hint-text"></p>
+        <div id="formula-hint-box" class="${currentHintLevel > 0 ? '' : 'hidden'} mb-4 p-4 rounded-2xl bg-amber-950/70 border border-amber-500/60 text-xs text-amber-200 shadow-inner">
+          <span class="font-bold flex items-center gap-1.5 mb-1.5 text-amber-300">💡 Bantuan Petunjuk Bertahap:</span>
+          <p id="formula-hint-text" class="leading-relaxed"></p>
         </div>
 
         <!-- Tombol Aksi -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-purple-900/50">
           <div class="flex items-center gap-2">
-            <button onclick="RuangRumusUI.triggerGradualHint()" class="btn-interactive text-xs border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100">
+            <button onclick="RuangRumusUI.triggerGradualHint()" class="px-4 py-2 text-xs font-bold rounded-full border border-amber-500/50 bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 transition">
               💡 Buka Petunjuk (${currentHintLevel}/3)
             </button>
-            <button onclick="RuangRumusUI.resetCurrentQuestion()" class="btn-interactive text-xs border border-slate-200 text-slate-600 hover:bg-slate-50">
+            <button onclick="RuangRumusUI.resetCurrentQuestion()" class="px-4 py-2 text-xs font-bold rounded-full border border-purple-700/60 bg-purple-900/40 text-purple-300 hover:text-white transition">
               🔄 Ulangi
             </button>
           </div>
 
           <div class="flex items-center gap-2">
-            <button onclick="RuangRumusUI.checkCurrentFormula()" class="btn-interactive text-xs bg-indigo-600 text-white hover:bg-indigo-700 shadow-md">
+            <button onclick="RuangRumusUI.checkCurrentFormula()" class="btn-pill-yellow px-6 py-2.5 text-xs font-black shadow-lg">
               ✓ Periksa Jawaban
             </button>
           </div>
@@ -638,13 +640,13 @@ const RuangRumusUI = (() => {
 
     if (result.isCorrect) {
       playSuccessSound();
-      card.className = 'mb-4 p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900';
+      card.className = 'mb-4 p-4 rounded-2xl border border-emerald-500/50 bg-emerald-950/70 text-emerald-100 shadow-xl';
       card.innerHTML = `
         <div class="flex items-start gap-3">
-          <span class="text-xl">🎉</span>
+          <span class="text-2xl">🎉</span>
           <div>
-            <h4 class="font-bold text-emerald-800">${result.title}</h4>
-            <p class="text-xs text-emerald-700 mt-0.5">${result.message}</p>
+            <h4 class="font-extrabold text-emerald-300 text-sm">${result.title}</h4>
+            <p class="text-xs text-emerald-200/90 mt-1">${result.message}</p>
           </div>
         </div>
       `;
@@ -665,7 +667,7 @@ const RuangRumusUI = (() => {
         const cellEl = document.getElementById(`grid-cell-${q.targetCell}`);
         if (cellEl) {
           cellEl.textContent = result.evaluatedValue || q.expectedValue || '✓';
-          cellEl.classList.add('font-bold', 'text-emerald-700');
+          cellEl.classList.add('font-black', 'text-amber-300', 'bg-purple-900/50');
         }
       }
 
@@ -690,17 +692,17 @@ const RuangRumusUI = (() => {
       const errCode = result.errorCode || 'E6';
       currentErrorsInSession[errCode] = (currentErrorsInSession[errCode] || 0) + 1;
 
-      card.className = 'mb-4 p-4 rounded-xl border border-orange-300 bg-orange-50 text-orange-950';
+      card.className = 'mb-4 p-4 rounded-2xl border border-amber-500/50 bg-amber-950/70 text-amber-100 shadow-xl';
       card.innerHTML = `
         <div class="flex items-start gap-3">
-          <span class="text-xl">💡</span>
+          <span class="text-2xl">💡</span>
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 text-xs font-bold rounded bg-orange-200 text-orange-800">${result.errorCode || 'KOREKSI'}</span>
-              <h4 class="font-bold text-orange-900">${result.title}</h4>
+              <span class="px-2.5 py-0.5 text-xs font-black rounded-lg bg-amber-400 text-slate-950">${result.errorCode || 'KOREKSI'}</span>
+              <h4 class="font-extrabold text-amber-300 text-sm">${result.title}</h4>
             </div>
-            <p class="text-xs text-orange-800 mt-1">${result.message}</p>
-            ${result.detail ? `<p class="text-xs text-orange-700 mt-1 font-mono">${result.detail}</p>` : ''}
+            <p class="text-xs text-amber-100/90 mt-1 leading-relaxed">${result.message}</p>
+            ${result.detail ? `<p class="text-xs text-amber-300 mt-2 font-mono bg-[#0c071e]/70 p-2 rounded-lg border border-amber-500/30">${result.detail}</p>` : ''}
           </div>
         </div>
       `;
@@ -752,47 +754,48 @@ const RuangRumusUI = (() => {
   // 4. UBAH (6 Menit - Latihan Mandiri Dinamis)
   function renderModifySegment(mod, container) {
     container.innerHTML = `
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 font-bold flex items-center justify-center text-xl">⚡</span>
+      <div class="glass-card-purple rounded-3xl border border-purple-800/60 p-6 md:p-8 shadow-2xl text-white">
+        <div class="flex items-center gap-3.5 mb-4">
+          <span class="w-12 h-12 rounded-2xl bg-purple-600/30 text-amber-300 border border-purple-500/50 flex items-center justify-center text-2xl shadow-sm">⚡</span>
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Langkah 4 • Ubah (6 Menit - Latihan Mandiri)</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900">${mod.modify.title}</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Langkah 4 • Ubah (6 Menit - Latihan Mandiri)</span>
+            <h2 class="text-xl md:text-2xl font-black text-white">${mod.modify.title}</h2>
           </div>
         </div>
 
-        <p class="text-sm text-slate-600 mb-5">${mod.modify.description}</p>
+        <p class="text-sm text-purple-200/90 mb-5 leading-relaxed">${mod.modify.description}</p>
 
         <!-- Interactive Simulation Box -->
-        <div class="bg-slate-50 rounded-xl border border-slate-200 p-5 mb-6">
-          <h3 class="text-sm font-bold text-slate-800 mb-3">Simulasi Ubah Data Reaktif Real-Time:</h3>
+        <div class="bg-[#0e071c] rounded-2xl border border-purple-800/60 p-5 sm:p-6 mb-6 shadow-inner">
+          <h3 class="text-sm font-bold text-white mb-3">Simulasi Ubah Data Reaktif Real-Time:</h3>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-            <div class="bg-white p-3 rounded-lg border border-slate-200">
-              <span class="text-xs text-slate-500 block">Sel B2 (Setoran Senin)</span>
-              <input type="number" id="modify-b2-val" value="12" class="w-full text-lg font-bold text-indigo-700 font-mono border-b border-indigo-300 outline-none p-1" />
+            <div class="bg-[#160d2e] p-4 rounded-xl border border-purple-700/60 text-white shadow-sm">
+              <span class="text-xs text-purple-300/80 block mb-1">Sel B2 (Setoran Senin)</span>
+              <input type="number" id="modify-b2-val" value="12" class="w-full text-xl font-black text-amber-300 font-mono bg-[#0e071c] border border-purple-600/60 rounded-xl p-2 outline-none focus:border-amber-400" />
             </div>
-            <div class="bg-white p-3 rounded-lg border border-slate-200">
-              <span class="text-xs text-slate-500 block">Sel C2 (Setoran Selasa)</span>
-              <input type="number" id="modify-c2-val" value="9" class="w-full text-lg font-bold text-indigo-700 font-mono border-b border-indigo-300 outline-none p-1" />
+            <div class="bg-[#160d2e] p-4 rounded-xl border border-purple-700/60 text-white shadow-sm">
+              <span class="text-xs text-purple-300/80 block mb-1">Sel C2 (Setoran Selasa)</span>
+              <input type="number" id="modify-c2-val" value="9" class="w-full text-xl font-black text-amber-300 font-mono bg-[#0e071c] border border-purple-600/60 rounded-xl p-2 outline-none focus:border-amber-400" />
             </div>
-            <div class="bg-white p-3 rounded-lg border border-slate-200">
-              <span class="text-xs text-slate-500 block">Sel F2 Total (=SUM(B2:E2))</span>
-              <div id="modify-f2-result" class="text-xl font-extrabold text-emerald-600 font-mono p-1">47</div>
+            <div class="bg-[#160d2e] p-4 rounded-xl border border-purple-700/60 text-white shadow-sm">
+              <span class="text-xs text-purple-300/80 block mb-1">Sel F2 Total (=SUM(B2:E2))</span>
+              <div id="modify-f2-result" class="text-2xl font-black text-emerald-400 font-mono p-1">47</div>
             </div>
           </div>
 
-          <button onclick="RuangRumusUI.simulateModifyRecalculation()" class="px-4 py-2 text-xs font-bold bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
+          <button onclick="RuangRumusUI.simulateModifyRecalculation()" class="btn-pill-yellow px-5 py-2.5 text-xs font-extrabold shadow-lg">
             🔄 Jalankan Kalkulasi Otomatis
           </button>
         </div>
 
-        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-          <button onclick="RuangRumusUI.setModuleSegment('imitate')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">
+        <div class="flex items-center justify-between pt-4 border-t border-purple-900/50">
+          <button onclick="RuangRumusUI.setModuleSegment('imitate')" class="px-4 py-2 text-xs font-bold text-purple-300 hover:text-white rounded-xl transition">
             ← Kembali ke Lab Rumus
           </button>
-          <button onclick="RuangRumusUI.setModuleSegment('exitTicket')" class="px-6 py-2.5 text-sm font-bold bg-emerald-600 text-white rounded-xl shadow-md hover:bg-emerald-700 transition flex items-center gap-2">
-            Lanjut ke Tiket Keluar (3 Soal Evaluasi) →
+          <button onclick="RuangRumusUI.setModuleSegment('exitTicket')" class="btn-pill-yellow px-6 py-3 text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-2">
+            <span>Lanjut ke Tiket Keluar (3 Soal Evaluasi)</span>
+            <span>→</span>
           </button>
         </div>
       </div>
@@ -810,8 +813,8 @@ const RuangRumusUI = (() => {
     if (resEl) {
       resEl.textContent = total;
       playSuccessSound();
-      resEl.classList.add('scale-110', 'text-indigo-600');
-      setTimeout(() => resEl.classList.remove('scale-110', 'text-indigo-600'), 300);
+      resEl.classList.add('scale-110', 'text-amber-300');
+      setTimeout(() => resEl.classList.remove('scale-110', 'text-amber-300'), 300);
     }
   }
 
@@ -819,25 +822,25 @@ const RuangRumusUI = (() => {
   function renderExitTicketSegment(mod, container) {
     const questions = mod.exitTicket || [];
     container.innerHTML = `
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 font-bold flex items-center justify-center text-xl">🎫</span>
+      <div class="glass-card-purple rounded-3xl border border-purple-800/60 p-6 md:p-8 shadow-2xl text-white">
+        <div class="flex items-center gap-3.5 mb-4">
+          <span class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center text-2xl shadow-sm">🎫</span>
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Langkah 5 • Tiket Keluar (2 Menit)</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900">3 Pertanyaan Reflektif Penutup Sesi</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Langkah 5 • Tiket Keluar (2 Menit)</span>
+            <h2 class="text-xl md:text-2xl font-black text-white">3 Pertanyaan Reflektif Penutup Sesi</h2>
           </div>
         </div>
 
-        <p class="text-xs text-slate-500 mb-6">Jawab 3 pertanyaan berikut dan pilih tingkat keyakinanmu untuk mendapatkan Kartu Hasil.</p>
+        <p class="text-xs text-purple-200/80 mb-6">Jawab 3 pertanyaan berikut dan pilih tingkat keyakinanmu untuk mendapatkan Kartu Hasil.</p>
 
         <div class="space-y-6 mb-8">
           ${questions.map((q, idx) => `
-            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
-              <h3 class="text-sm font-bold text-slate-900 mb-3">${idx + 1}. ${q.question}</h3>
+            <div class="p-5 rounded-2xl border border-purple-800/60 bg-[#140b2a]/90 text-white shadow-md">
+              <h3 class="text-sm font-bold text-white mb-3">${idx + 1}. ${q.question}</h3>
               <div class="space-y-2">
                 ${q.options.map((opt, oIdx) => `
-                  <label class="flex items-center gap-3 p-2.5 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 cursor-pointer text-xs transition">
-                    <input type="radio" name="et-q-${q.id}" value="${oIdx}" onchange="RuangRumusUI.onExitTicketSelect('${q.id}', ${oIdx})" class="text-indigo-600 focus:ring-indigo-500" />
+                  <label class="flex items-center gap-3 p-3 rounded-xl bg-[#0e071c] border border-purple-800/60 hover:border-amber-400 cursor-pointer text-xs text-purple-100 transition hover:scale-[1.01]">
+                    <input type="radio" name="et-q-${q.id}" value="${oIdx}" onchange="RuangRumusUI.onExitTicketSelect('${q.id}', ${oIdx})" class="text-amber-400 focus:ring-amber-400" />
                     <span>${opt}</span>
                   </label>
                 `).join('')}
@@ -846,16 +849,16 @@ const RuangRumusUI = (() => {
           `).join('')}
 
           <!-- Skala Keyakinan 1-5 -->
-          <div class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/50">
-            <h3 class="text-sm font-bold text-indigo-900 mb-1">Tingkat Keyakinan Pemahamanmu:</h3>
-            <p class="text-xs text-indigo-700 mb-3">Seberapa yakin kamu dengan materi pengolahan spreadsheet pada modul ini? (1 = Sangat Ragu, 5 = Sangat Yakin)</p>
+          <div class="p-5 rounded-2xl border border-purple-800/60 bg-gradient-to-r from-purple-950/80 via-amber-950/30 to-purple-950/80 shadow-inner">
+            <h3 class="text-sm font-bold text-amber-300 mb-1">Tingkat Keyakinan Pemahamanmu:</h3>
+            <p class="text-xs text-purple-200/90 mb-3">Seberapa yakin kamu dengan materi pengolahan spreadsheet pada modul ini? (1 = Sangat Ragu, 5 = Sangat Yakin)</p>
             <div class="flex items-center justify-between gap-2 max-w-sm">
               ${[1, 2, 3, 4, 5].map(star => `
                 <button
                   type="button"
                   id="star-btn-${star}"
                   onclick="RuangRumusUI.setConfidenceLevel(${star})"
-                  class="flex-1 py-2 text-sm font-bold rounded-lg border ${star === exitTicketConfidence ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200'} hover:border-indigo-500 transition">
+                  class="flex-1 py-2 text-sm font-extrabold rounded-xl border ${star === exitTicketConfidence ? 'bg-amber-400 text-slate-950 border-amber-400 shadow-md' : 'bg-[#0e071c] text-purple-200 border-purple-800/60 hover:border-amber-400'} transition hover:scale-105">
                   ${star} ⭐
                 </button>
               `).join('')}
@@ -863,12 +866,13 @@ const RuangRumusUI = (() => {
           </div>
         </div>
 
-        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-          <button onclick="RuangRumusUI.setModuleSegment('modify')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">
+        <div class="flex items-center justify-between pt-4 border-t border-purple-900/50">
+          <button onclick="RuangRumusUI.setModuleSegment('modify')" class="px-4 py-2 text-xs font-bold text-purple-300 hover:text-white rounded-xl transition">
             ← Kembali ke Ubah
           </button>
-          <button onclick="RuangRumusUI.submitExitTicket()" class="px-6 py-2.5 text-sm font-bold bg-indigo-600 text-white rounded-xl shadow-md hover:bg-indigo-700 transition flex items-center gap-2">
-            Terbitkan Kartu Hasil & Kirim ke Guru →
+          <button onclick="RuangRumusUI.submitExitTicket()" class="btn-pill-yellow px-6 py-3 text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-2">
+            <span>Terbitkan Kartu Hasil & Kirim ke Guru</span>
+            <span>→</span>
           </button>
         </div>
       </div>
@@ -885,9 +889,9 @@ const RuangRumusUI = (() => {
       const btn = document.getElementById(`star-btn-${i}`);
       if (btn) {
         if (i === val) {
-          btn.className = 'flex-1 py-2 text-sm font-bold rounded-lg border bg-indigo-600 text-white border-indigo-600 transition';
+          btn.className = 'flex-1 py-2 text-sm font-extrabold rounded-xl border bg-amber-400 text-slate-950 border-amber-400 shadow-md transition hover:scale-105';
         } else {
-          btn.className = 'flex-1 py-2 text-sm font-bold rounded-lg border bg-white text-slate-700 border-slate-200 hover:border-indigo-500 transition';
+          btn.className = 'flex-1 py-2 text-sm font-bold rounded-xl border bg-[#0e071c] text-purple-200 border-purple-800/60 hover:border-amber-400 transition';
         }
       }
     }
@@ -932,38 +936,38 @@ const RuangRumusUI = (() => {
     };
 
     container.innerHTML = `
-      <div class="printable-card bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
-        <div class="text-center pb-6 border-b border-slate-100 mb-6">
-          <span class="inline-block px-3 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800 mb-2">
+      <div class="printable-card glass-card-purple rounded-3xl border-2 border-amber-400/60 p-6 md:p-8 shadow-2xl text-white">
+        <div class="text-center pb-6 border-b border-purple-900/50 mb-6">
+          <span class="inline-block px-3.5 py-1 text-xs font-extrabold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mb-2">
             ✓ Modul Berhasil Dituntaskan
           </span>
-          <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Kartu Hasil Belajar RuangRumus</h2>
-          <p class="text-xs text-slate-500 mt-1">Informatika Fase D • SMP Negeri 4 Surakarta</p>
+          <h2 class="text-2xl md:text-3xl font-black text-white">Kartu Hasil Belajar RuangRumus</h2>
+          <p class="text-xs text-amber-300/80 mt-1">Informatika Fase D • SMP Negeri 4 Surakarta</p>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-            <span class="text-xs text-slate-500 block">Nama / Kode</span>
-            <span class="text-sm font-bold text-slate-900">${user?.nickname || 'Siswa'} (${user?.absen || '07'})</span>
+          <div class="bg-[#0e071c] p-4 rounded-2xl border border-purple-800/60 text-white shadow-md hover:border-amber-400/50 hover:scale-[1.02] transition-all">
+            <span class="text-xs text-purple-300/80 block font-medium">Nama / Kode</span>
+            <span class="text-sm font-bold text-white mt-1 block">${user?.nickname || 'Siswa'} (${user?.absen || '07'})</span>
           </div>
-          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-            <span class="text-xs text-slate-500 block">Kelas</span>
-            <span class="text-sm font-bold text-slate-900">${user?.classCode || '9A-ADW'}</span>
+          <div class="bg-[#0e071c] p-4 rounded-2xl border border-purple-800/60 text-white shadow-md hover:border-amber-400/50 hover:scale-[1.02] transition-all">
+            <span class="text-xs text-purple-300/80 block font-medium">Kelas</span>
+            <span class="text-sm font-bold text-white mt-1 block">${user?.classCode || '9A-ADW'}</span>
           </div>
-          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-            <span class="text-xs text-slate-500 block">Skor Akhir Modul</span>
-            <span class="text-xl font-extrabold text-indigo-600">${latestSub.score} / 100</span>
+          <div class="bg-[#0e071c] p-4 rounded-2xl border border-purple-800/60 text-white shadow-md hover:border-amber-400/50 hover:scale-[1.02] transition-all">
+            <span class="text-xs text-purple-300/80 block font-medium">Skor Akhir Modul</span>
+            <span class="text-2xl font-black text-amber-400 mt-1 block">${latestSub.score} / 100</span>
           </div>
-          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-            <span class="text-xs text-slate-500 block">Status Kelulusan</span>
-            <span class="text-sm font-bold ${latestSub.score >= 70 ? 'text-emerald-600' : 'text-amber-600'}">
+          <div class="bg-[#0e071c] p-4 rounded-2xl border border-purple-800/60 text-white shadow-md hover:border-amber-400/50 hover:scale-[1.02] transition-all">
+            <span class="text-xs text-purple-300/80 block font-medium">Status Kelulusan</span>
+            <span class="text-sm font-extrabold mt-1 block ${latestSub.score >= 70 ? 'text-emerald-400' : 'text-amber-400'}">
               ${latestSub.score >= 70 ? '✓ TUNTAS' : 'Perlu Penguatan'}
             </span>
           </div>
         </div>
 
-        <div class="bg-indigo-50/60 rounded-xl border border-indigo-100 p-4 mb-6 text-xs text-indigo-900 leading-relaxed">
-          <h4 class="font-bold mb-1">Kesimpulan Pembelajaran Otomatis:</h4>
+        <div class="bg-gradient-to-r from-purple-950/90 via-[#1d0e3a] to-purple-950/90 rounded-2xl border border-purple-700/60 p-5 mb-6 text-xs text-purple-100 leading-relaxed shadow-inner">
+          <h4 class="font-bold text-amber-300 mb-1 text-sm">Kesimpulan Pembelajaran Otomatis:</h4>
           <p>
             Kamu berhasil menyelesaikan latihan dengan ${latestSub.attempts}x percobaan.
             Tingkat keyakinanmu berada di level ${latestSub.confidence}/5.
@@ -973,19 +977,21 @@ const RuangRumusUI = (() => {
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-purple-900/50 no-print">
           <div class="flex items-center gap-2">
-            <button onclick="window.print()" class="px-4 py-2 text-xs font-bold rounded-lg border border-slate-300 hover:bg-slate-50 flex items-center gap-1.5">
+            <button onclick="window.print()" class="px-4 py-2.5 text-xs font-bold rounded-xl border border-purple-700/60 bg-purple-900/40 text-purple-200 hover:text-white transition flex items-center gap-1.5">
               🖨️ Cetak / Simpan PDF
             </button>
-            <button onclick="RuangRumusUI.openSecretQuestionModal()" class="px-4 py-2 text-xs font-bold rounded-lg border border-purple-200 bg-purple-50 text-purple-700 hover:bg-purple-100 flex items-center gap-1.5">
+            <button onclick="RuangRumusUI.openSecretQuestionModal()" class="px-4 py-2.5 text-xs font-bold rounded-xl border border-purple-700/60 bg-purple-900/40 text-purple-200 hover:text-white transition flex items-center gap-1.5">
               💌 Tanya Diam-diam ke Guru
             </button>
           </div>
-          <button onclick="RuangRumusUI.switchView('view-peta-misi')" class="px-6 py-2.5 text-xs font-bold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 shadow-md">
+          <button onclick="RuangRumusUI.switchView('view-peta-misi')" class="btn-pill-yellow px-6 py-2.5 text-xs font-extrabold shadow-lg">
             Kembali ke Peta Misi →
           </button>
         </div>
+      </div>
+    `;
       </div>
     `;
   }
@@ -1003,24 +1009,24 @@ const RuangRumusUI = (() => {
     if (questListEl) {
       questListEl.innerHTML = quests.map(q => {
         return `
-          <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="glass-card-purple rounded-2xl border border-purple-800/60 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl hover:border-amber-400/60 hover:scale-[1.01] transition-all text-white">
             <div>
-              <div class="flex items-center gap-2 mb-1">
-                <span class="px-2 py-0.5 text-xs font-bold rounded bg-slate-100 text-slate-600">${q.category}</span>
-                <span class="text-xs text-indigo-600 font-semibold">+${q.xp} XP</span>
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 text-xs font-bold rounded-lg bg-purple-950/80 text-purple-200 border border-purple-700/60">${q.category}</span>
+                <span class="text-xs text-amber-300 font-extrabold">+${q.xp} XP</span>
               </div>
-              <h4 class="text-sm font-bold text-slate-900">${q.title}</h4>
-              <p class="text-xs text-slate-500 mt-0.5">${q.description}</p>
+              <h4 class="text-base font-bold text-white">${q.title}</h4>
+              <p class="text-xs text-purple-200/80 mt-0.5 leading-relaxed">${q.description}</p>
             </div>
             <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
               <div class="text-right text-xs">
-                <span class="font-bold text-slate-700">${q.current} / ${q.target}</span>
+                <span class="font-bold text-amber-300 font-mono text-sm">${q.current} / ${q.target}</span>
               </div>
               ${q.isCompleted
                 ? (q.claimed
-                    ? `<span class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-500">Terklaim ✓</span>`
-                    : `<button onclick="RuangRumusUI.claimQuest('${q.id}')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm animate-bounce">Klaim Hadiah</button>`)
-                : `<span class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-400">Sedang Berjalan</span>`
+                    ? `<span class="px-3 py-1.5 text-xs font-bold rounded-xl bg-purple-950/80 text-purple-400 border border-purple-800/60">Terklaim ✓</span>`
+                    : `<button onclick="RuangRumusUI.claimQuest('${q.id}')" class="btn-pill-yellow px-4 py-2 text-xs font-black shadow-lg animate-bounce">Klaim Hadiah</button>`)
+                : `<span class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-purple-950/70 text-purple-400 border border-purple-800/50">Sedang Berjalan</span>`
               }
             </div>
           </div>
@@ -1033,14 +1039,14 @@ const RuangRumusUI = (() => {
       badgeListEl.innerHTML = badges.map(b => {
         const isEarned = earned.some(e => e.id === b.id);
         return `
-          <div class="badge-card ${isEarned ? '' : 'unearned'} bg-white rounded-xl border border-slate-200 p-4 text-center">
-            <div class="w-12 h-12 mx-auto mb-2 rounded-2xl bg-gradient-to-tr ${b.color} flex items-center justify-center text-2xl shadow-sm">
+          <div class="badge-card ${isEarned ? '' : 'unearned opacity-60 grayscale hover:grayscale-0 hover:opacity-100'} glass-card-purple rounded-2xl border ${isEarned ? 'border-amber-400/70 shadow-amber-500/10' : 'border-purple-800/50'} p-5 text-center shadow-xl hover:border-amber-400 hover:scale-105 transition-all text-white">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-tr ${b.color} flex items-center justify-center text-3xl shadow-md border border-white/20">
               ${b.icon}
             </div>
-            <h5 class="text-xs font-bold text-slate-900 mb-1">${b.name}</h5>
-            <p class="text-xs text-slate-500 line-clamp-2">${b.description}</p>
-            <span class="mt-2 inline-block text-xs font-semibold ${isEarned ? 'text-emerald-600' : 'text-slate-400'}">
-              ${isEarned ? '✓ Diperoleh' : 'Terkunci'}
+            <h5 class="text-sm font-bold text-white mb-1">${b.name}</h5>
+            <p class="text-xs text-purple-200/80 line-clamp-2 leading-relaxed">${b.description}</p>
+            <span class="mt-2.5 inline-block text-xs font-bold ${isEarned ? 'text-amber-400' : 'text-purple-400/60'}">
+              ${isEarned ? '✓ Terbuka' : '🔒 Belum Diraih'}
             </span>
           </div>
         `;
@@ -1083,17 +1089,17 @@ const RuangRumusUI = (() => {
     const tbody = document.getElementById('teacher-submissions-tbody');
     if (tbody) {
       if (submissions.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-slate-400 text-xs">Belum ada pengiriman dari siswa untuk kelas ini.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-purple-300/70 text-xs">Belum ada pengiriman dari siswa untuk kelas ini.</td></tr>`;
       } else {
         tbody.innerHTML = submissions.map(s => `
-          <tr class="border-b border-slate-100 hover:bg-slate-50 text-xs">
-            <td class="py-3 px-3 font-mono font-bold text-slate-700">${s.absen}</td>
-            <td class="py-3 px-3 font-semibold text-slate-900">${s.nickname}</td>
-            <td class="py-3 px-3">${s.moduleName || s.module}</td>
-            <td class="py-3 px-3 font-bold ${s.score >= 70 ? 'text-emerald-600' : 'text-amber-600'}">${s.score}</td>
-            <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-bold">${s.dominantError || 'E1'}</span></td>
-            <td class="py-3 px-3">${s.confidence || 4} ⭐</td>
-            <td class="py-3 px-3 text-slate-400">${new Date(s.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
+          <tr class="border-b border-purple-900/40 hover:bg-purple-900/30 transition-colors text-xs text-purple-100">
+            <td class="py-3 px-3 font-mono font-bold text-amber-400">${s.absen}</td>
+            <td class="py-3 px-3 font-semibold text-white">${s.nickname}</td>
+            <td class="py-3 px-3 text-purple-200">${s.moduleName || s.module}</td>
+            <td class="py-3 px-3 font-extrabold ${s.score >= 70 ? 'text-emerald-400' : 'text-amber-400'}">${s.score}</td>
+            <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-lg bg-orange-500/20 text-orange-300 border border-orange-500/40 font-mono font-bold">${s.dominantError || 'E1'}</span></td>
+            <td class="py-3 px-3 text-amber-300 font-bold">${s.confidence || 4} ⭐</td>
+            <td class="py-3 px-3 text-purple-300/70">${new Date(s.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
           </tr>
         `).join('');
       }
@@ -1103,20 +1109,20 @@ const RuangRumusUI = (() => {
     const qListEl = document.getElementById('teacher-questions-list');
     if (qListEl) {
       if (questions.length === 0) {
-        qListEl.innerHTML = `<p class="text-xs text-slate-400 italic">Belum ada pertanyaan siswa yang masuk.</p>`;
+        qListEl.innerHTML = `<p class="text-xs text-purple-300/70 italic py-4 text-center">Belum ada pertanyaan siswa yang masuk.</p>`;
       } else {
         qListEl.innerHTML = questions.map(q => `
-          <div class="p-3.5 rounded-xl border border-slate-200 bg-white mb-2 text-xs">
-            <div class="flex items-center justify-between text-slate-400 mb-1">
-              <span>Anonim (Siswa ${q.classCode})</span>
+          <div class="p-4 rounded-2xl border border-purple-800/60 bg-[#120924] mb-3 text-xs shadow-md">
+            <div class="flex items-center justify-between text-purple-400 mb-1.5 text-[11px]">
+              <span class="font-semibold">Anonim (Siswa ${q.classCode})</span>
               <span>${new Date(q.timestamp).toLocaleDateString()}</span>
             </div>
-            <p class="font-medium text-slate-800 mb-2">"${q.question}"</p>
+            <p class="font-semibold text-white mb-2.5 leading-relaxed">"${q.question}"</p>
             ${q.answered
-              ? `<div class="p-2.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200"><span class="font-bold">Jawaban Guru:</span> ${q.answer}</div>`
+              ? `<div class="p-3 rounded-xl bg-purple-950/80 text-emerald-300 border border-emerald-500/40 leading-relaxed"><span class="font-bold text-amber-300 block mb-0.5">Jawaban Guru:</span> ${q.answer}</div>`
               : `<div class="flex gap-2">
-                  <input type="text" id="ans-input-${q.id}" placeholder="Ketik jawaban penjelasan..." class="flex-1 px-2.5 py-1 text-xs border border-slate-300 rounded-lg outline-none" />
-                  <button onclick="RuangRumusUI.submitTeacherAnswer('${q.id}')" class="px-3 py-1 bg-indigo-600 text-white rounded-lg font-bold">Kirim</button>
+                  <input type="text" id="ans-input-${q.id}" placeholder="Ketik jawaban penjelasan..." class="flex-1 px-3 py-1.5 text-xs bg-[#0c071e] border border-purple-700/60 rounded-xl outline-none focus:border-amber-400 text-white placeholder-purple-400/50" />
+                  <button onclick="RuangRumusUI.submitTeacherAnswer('${q.id}')" class="btn-pill-yellow px-4 py-1.5 text-xs font-bold shadow-md">Kirim</button>
                 </div>`
             }
           </div>
@@ -1159,26 +1165,26 @@ const RuangRumusUI = (() => {
     if (!container) return;
 
     container.innerHTML = `
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm max-w-2xl mx-auto">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 font-bold flex items-center justify-center text-xl">📝</span>
+      <div class="glass-card-purple rounded-3xl border border-purple-800/60 p-6 md:p-8 shadow-2xl max-w-2xl mx-auto text-white">
+        <div class="flex items-center gap-3.5 mb-4">
+          <span class="w-12 h-12 rounded-2xl bg-purple-600/30 text-amber-300 border border-purple-500/50 flex items-center justify-center text-2xl shadow-sm">📝</span>
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Cek Awal (5 Menit)</span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900">Ukur Pemahaman Awal Spreadsheet-mu</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Cek Awal (5 Menit)</span>
+            <h2 class="text-xl md:text-2xl font-black text-white">Ukur Pemahaman Awal Spreadsheet-mu</h2>
           </div>
         </div>
 
-        <p class="text-xs text-slate-500 mb-6">Tes diagnostik ini tidak mempengaruhi nilai raport. Cobalah jawab sejujurnya agar sistem dapat menyesuaikan petunjuk untukmu.</p>
+        <p class="text-xs text-purple-200/80 mb-6 leading-relaxed">Tes diagnostik ini tidak mempengaruhi nilai raport. Cobalah jawab sejujurnya agar sistem dapat menyesuaikan petunjuk untukmu.</p>
 
         <div class="space-y-6 mb-8">
           ${RuangRumusData.diagnosticTest.map((item, idx) => `
-            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
-              <span class="px-2 py-0.5 text-xs font-bold rounded bg-indigo-100 text-indigo-700 mb-2 inline-block">${item.tp}</span>
-              <h4 class="text-sm font-bold text-slate-900 mb-3">${idx + 1}. ${item.question}</h4>
+            <div class="p-5 rounded-2xl border border-purple-800/60 bg-[#140b2a]/90 text-white shadow-md">
+              <span class="px-2.5 py-0.5 text-xs font-bold rounded-lg bg-purple-950/80 text-amber-300 border border-purple-700/60 mb-2.5 inline-block">${item.tp}</span>
+              <h4 class="text-sm font-bold text-white mb-3">${idx + 1}. ${item.question}</h4>
               <div class="space-y-2">
                 ${item.options.map((opt, oIdx) => `
-                  <label class="flex items-center gap-3 p-2.5 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 cursor-pointer text-xs transition">
-                    <input type="radio" name="diag-q-${item.id}" value="${oIdx}" onchange="RuangRumusUI.onDiagSelect('${item.id}', ${oIdx})" class="text-indigo-600" />
+                  <label class="flex items-center gap-3 p-3 rounded-xl bg-[#0e071c] border border-purple-800/60 hover:border-amber-400 cursor-pointer text-xs text-purple-100 transition hover:scale-[1.01]">
+                    <input type="radio" name="diag-q-${item.id}" value="${oIdx}" onchange="RuangRumusUI.onDiagSelect('${item.id}', ${oIdx})" class="text-amber-400 focus:ring-amber-400" />
                     <span>${opt}</span>
                   </label>
                 `).join('')}
@@ -1187,11 +1193,11 @@ const RuangRumusUI = (() => {
           `).join('')}
         </div>
 
-        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-          <button onclick="RuangRumusUI.switchView('view-beranda')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">
+        <div class="flex items-center justify-between pt-4 border-t border-purple-900/50">
+          <button onclick="RuangRumusUI.switchView('view-beranda')" class="px-4 py-2 text-xs font-bold text-purple-300 hover:text-white rounded-xl transition">
             ← Batal
           </button>
-          <button onclick="RuangRumusUI.submitDiagnostic()" class="px-6 py-2.5 text-xs font-bold bg-indigo-600 text-white rounded-xl shadow-md hover:bg-indigo-700">
+          <button onclick="RuangRumusUI.submitDiagnostic()" class="btn-pill-yellow px-6 py-2.5 text-xs font-extrabold shadow-lg">
             Kirim Hasil Cek Awal →
           </button>
         </div>
@@ -1253,17 +1259,17 @@ const RuangRumusUI = (() => {
     const activeCode = RuangRumusState.getCurrentClassCode();
 
     container.innerHTML = classes.map(c => `
-      <div class="p-3.5 rounded-xl border ${c.code === activeCode ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white'} flex items-center justify-between">
+      <div class="p-3.5 rounded-2xl border ${c.code === activeCode ? 'border-amber-400 bg-purple-900/40 shadow-md' : 'border-purple-800/60 bg-[#0e071c]'} flex items-center justify-between text-white transition hover:border-amber-400/80">
         <div>
           <div class="flex items-center gap-2">
-            <span class="font-bold text-xs text-indigo-700 font-mono">${c.code}</span>
-            <h5 class="font-bold text-xs text-slate-900">${c.name}</h5>
+            <span class="font-bold text-xs text-amber-300 font-mono">${c.code}</span>
+            <h5 class="font-bold text-xs text-white">${c.name}</h5>
           </div>
-          <p class="text-xs text-slate-500 mt-0.5">Guru: ${c.teacher} • Misi: ${c.activeMission}</p>
+          <p class="text-xs text-purple-300/80 mt-0.5">Guru: ${c.teacher} • Misi: ${c.activeMission}</p>
         </div>
         <button
           onclick="RuangRumusUI.selectClass('${c.code}')"
-          class="px-3 py-1 text-xs font-bold rounded-lg ${c.code === activeCode ? 'bg-indigo-600 text-white' : 'border border-slate-300 text-slate-700 hover:bg-slate-100'}">
+          class="px-3.5 py-1.5 text-xs font-extrabold rounded-xl ${c.code === activeCode ? 'bg-amber-400 text-slate-950 shadow-md' : 'border border-purple-700/60 text-purple-200 hover:text-white hover:bg-purple-900/50'}">
           ${c.code === activeCode ? 'Aktif' : 'Pilih'}
         </button>
       </div>
@@ -1321,13 +1327,13 @@ const RuangRumusUI = (() => {
       const listEl = document.getElementById('cheat-sheet-list');
       if (listEl) {
         listEl.innerHTML = RuangRumusData.cheatSheet.map(item => `
-          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
-            <h5 class="text-xs font-bold text-slate-900">${item.title}</h5>
-            <div class="font-mono text-xs text-indigo-700 font-bold bg-white p-2 rounded border border-slate-200 my-1.5 flex items-center justify-between">
+          <div class="p-3.5 rounded-2xl border border-purple-800/60 bg-[#0e071c] text-white">
+            <h5 class="text-xs font-bold text-amber-300">${item.title}</h5>
+            <div class="font-mono text-xs text-amber-300 font-bold bg-[#160d2e] p-2.5 rounded-xl border border-purple-700/60 my-1.5 flex items-center justify-between">
               <span>${item.formula}</span>
-              <button onclick="navigator.clipboard.writeText('${item.example}')" class="text-slate-400 hover:text-indigo-600 text-xs">Salin</button>
+              <button onclick="navigator.clipboard.writeText('${item.example}')" class="text-purple-300 hover:text-white text-xs px-2.5 py-1 rounded-lg bg-purple-900/60 hover:bg-purple-800 transition">Salin</button>
             </div>
-            <p class="text-xs text-slate-600">${item.meaning}</p>
+            <p class="text-xs text-purple-200/80 leading-relaxed">${item.meaning}</p>
           </div>
         `).join('');
       }
